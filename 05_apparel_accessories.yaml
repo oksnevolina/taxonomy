@@ -32,8 +32,12 @@ children:
         name: Knitwear & Sweatshirts
       - code: "05.01.12"
         name: Children's Clothing
+      - code: "05.01.13"
+        name: Activewear
   - code: "05.02"
     name: Activewear
+    status: retired
+    replaced_by: "05.01.13"
   - code: "05.03"
     name: Underwear & Lingerie
     children:

@@ -22,6 +22,16 @@ children:
         name: Sleepwear & Loungewear
       - code: "05.01.07"
         name: Costumes & Accessories
+      - code: "05.01.08"
+        name: Tops & T-Shirts
+      - code: "05.01.09"
+        name: Dresses & Skirts
+      - code: "05.01.10"
+        name: Pants & Shorts
+      - code: "05.01.11"
+        name: Knitwear & Sweatshirts
+      - code: "05.01.12"
+        name: Children's Clothing
   - code: "05.02"
     name: Activewear
   - code: "05.03"

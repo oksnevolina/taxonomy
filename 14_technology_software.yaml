@@ -1,6 +1,6 @@
 # Technology & Software
 # Rules: never change a code, never move or delete a node - add new nodes and
-# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+# retire old ones (status: retired + replaced_by). New code:  py tools/next_code.py PARENT
 code: "14"
 name: Technology & Software
 scope: Consumer apps, security software, AI tools, website builders, business software, cloud and IT services.

@@ -1,6 +1,6 @@
 # Home & Garden
 # Rules: never change a code, never move or delete a node - add new nodes and
-# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+# retire old ones (status: retired + replaced_by). New code:  py tools/next_code.py PARENT
 code: "12"
 name: Home & Garden
 scope: Furniture, mattresses and bedding, decor, kitchenware, appliances, home improvement, smart home, lawn and garden.

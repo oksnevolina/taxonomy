@@ -1,6 +1,6 @@
 # Real Estate & Home Services
 # Rules: never change a code, never move or delete a node - add new nodes and
-# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+# retire old ones (status: retired + replaced_by). New code:  py tools/next_code.py PARENT
 code: "25"
 name: Real Estate & Home Services
 scope: Property listings and agents, builders, rentals, commercial real estate, and home service providers.

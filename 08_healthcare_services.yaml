@@ -1,6 +1,6 @@
 # Healthcare Services
 # Rules: never change a code, never move or delete a node - add new nodes and
-# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+# retire old ones (status: retired + replaced_by). New code:  py tools/next_code.py PARENT
 code: "08"
 name: Healthcare Services
 scope: 'Care providers: hospitals, clinics, telehealth, mental health, dental, vision care, aesthetics, fertility, labs, senior care.'

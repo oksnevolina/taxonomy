@@ -1,6 +1,6 @@
 # Beauty & Personal Care
 # Rules: never change a code, never move or delete a node - add new nodes and
-# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+# retire old ones (status: retired + replaced_by). New code:  py tools/next_code.py PARENT
 code: "06"
 name: Beauty & Personal Care
 scope: Makeup, skincare, hair care, fragrance, hygiene, oral care, feminine care, shaving/grooming and beauty devices.

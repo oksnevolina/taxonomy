@@ -1,6 +1,6 @@
 # Education & Careers
 # Rules: never change a code, never move or delete a node - add new nodes and
-# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+# retire old ones (status: retired + replaced_by). New code:  py tools/next_code.py PARENT
 code: "27"
 name: Education & Careers
 scope: Higher education, online courses, language learning, K-12, learning apps, jobs and recruitment.

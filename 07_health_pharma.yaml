@@ -42,6 +42,12 @@ children:
         name: Vaccines
       - code: "07.02.08"
         name: Online Prescription Services
+      - code: "07.02.09"
+        name: HIV & Infectious Disease Rx
+      - code: "07.02.10"
+        name: Clinical Trials
+      - code: "07.02.11"
+        name: Ophthalmology Rx
   - code: "07.03"
     name: Vitamins & Supplements
     children:
@@ -59,7 +65,7 @@ children:
       - code: "07.04.01"
         name: Hearing Aids
       - code: "07.04.02"
-        name: Diabetes Monitoring
+        name: Diabetes Care Devices
       - code: "07.04.03"
         name: Home Health Monitors
       - code: "07.04.04"
@@ -67,7 +73,11 @@ children:
       - code: "07.04.05"
         name: Mobility & Orthopedic Aids
       - code: "07.04.06"
-        name: Sleep Apnea Devices
+        name: Sleep Apnea & Sleep Devices
+      - code: "07.04.07"
+        name: Incontinence & Bladder Care
+      - code: "07.04.08"
+        name: Pain Relief Devices
   - code: "07.05"
     name: Sexual Wellness
     children:
@@ -75,3 +85,5 @@ children:
         name: Condoms & Contraception
       - code: "07.05.02"
         name: Lubricants & Intimacy Products
+      - code: "07.05.03"
+        name: Sexual Health Treatments

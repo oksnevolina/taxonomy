@@ -1,0 +1,34 @@
+# Baby & Parenting
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "10"
+name: Baby & Parenting
+scope: Diapers, baby gear, feeding/nursing and baby care (baby food sits in Food & Beverages, toys in Toys, Hobbies & Crafts).
+children:
+  - code: "10.01"
+    name: Diapers & Wipes
+    children:
+      - code: "10.01.01"
+        name: Diapers
+      - code: "10.01.02"
+        name: Baby Wipes
+  - code: "10.02"
+    name: Baby Gear
+    children:
+      - code: "10.02.01"
+        name: Strollers
+      - code: "10.02.02"
+        name: Car Seats
+      - code: "10.02.03"
+        name: Nursery Furniture
+      - code: "10.02.04"
+        name: Baby Monitors & Smart Baby Tech
+  - code: "10.03"
+    name: Feeding & Nursing
+    children:
+      - code: "10.03.01"
+        name: Bottles & Feeding Accessories
+      - code: "10.03.02"
+        name: Breast Pumps
+  - code: "10.04"
+    name: Baby Care

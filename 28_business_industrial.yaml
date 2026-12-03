@@ -1,0 +1,90 @@
+# Business & Industrial
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "28"
+name: Business & Industrial
+scope: B2B services (marketing, consulting, legal, logistics) and industrial sectors.
+children:
+  - code: "28.01"
+    name: Marketing & Advertising
+    children:
+      - code: "28.01.01"
+        name: Advertising & Media Agencies
+      - code: "28.01.02"
+        name: Market Research & Data
+      - code: "28.01.03"
+        name: Print & Promotional Products
+  - code: "28.02"
+    name: Consulting & Accounting
+    children:
+      - code: "28.02.01"
+        name: Management Consulting
+      - code: "28.02.02"
+        name: Accounting & Audit Firms
+      - code: "28.02.03"
+        name: Bookkeeping Services
+  - code: "28.03"
+    name: Legal Services
+    children:
+      - code: "28.03.01"
+        name: Personal Injury Lawyers
+      - code: "28.03.02"
+        name: Law Firms
+      - code: "28.03.03"
+        name: Online Legal Services
+      - code: "28.03.04"
+        name: Bail Bonds
+  - code: "28.04"
+    name: Logistics & Shipping
+    children:
+      - code: "28.04.01"
+        name: Parcel & Courier Services
+      - code: "28.04.02"
+        name: Freight & Supply Chain
+      - code: "28.04.03"
+        name: Shipping & Fulfillment Software
+  - code: "28.05"
+    name: Business Services
+    children:
+      - code: "28.05.01"
+        name: Business Formation & Registration
+      - code: "28.05.02"
+        name: Payroll & PEO Services
+      - code: "28.05.03"
+        name: Business Phone & VoIP
+      - code: "28.05.04"
+        name: Security & Facility Services
+      - code: "28.05.05"
+        name: Background Checks & People Search
+      - code: "28.05.06"
+        name: Trade Shows & Conferences
+  - code: "28.06"
+    name: Industrial Equipment
+    children:
+      - code: "28.06.01"
+        name: Industrial Automation & Electrical
+      - code: "28.06.02"
+        name: Heavy Machinery
+      - code: "28.06.03"
+        name: Industrial Tools & Supplies
+      - code: "28.06.04"
+        name: Workplace Safety Equipment
+      - code: "28.06.05"
+        name: Medical & Lab Equipment
+  - code: "28.07"
+    name: Chemicals & Materials
+  - code: "28.08"
+    name: Aerospace & Defense
+  - code: "28.09"
+    name: Agriculture
+    children:
+      - code: "28.09.01"
+        name: Agricultural Machinery
+      - code: "28.09.02"
+        name: Seeds & Crop Protection
+      - code: "28.09.03"
+        name: Animal Health & Livestock
+  - code: "28.10"
+    name: Construction & Engineering
+  - code: "28.11"
+    name: Waste & Environmental Services

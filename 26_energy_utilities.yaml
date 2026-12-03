@@ -1,0 +1,20 @@
+# Energy & Utilities
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "26"
+name: Energy & Utilities
+scope: Electricity and gas, renewables, oil and gas companies and water utilities.
+children:
+  - code: "26.01"
+    name: Electricity & Gas
+    children:
+      - code: "26.01.01"
+        name: Electricity & Gas Suppliers
+      - code: "26.01.02"
+        name: Heating Oil & Propane
+  - code: "26.02"
+    name: Renewable Energy
+  - code: "26.03"
+    name: Oil & Gas Companies
+  - code: "26.04"
+    name: Water

@@ -1,0 +1,48 @@
+# Gaming
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "17"
+name: Gaming
+scope: Mobile, PC and console games, social casino, gaming hardware, game platforms and esports.
+children:
+  - code: "17.01"
+    name: Digital Games
+    children:
+      - code: "17.01.01"
+        name: Casual & Puzzle Games
+      - code: "17.01.02"
+        name: Strategy & Mid-Core Games
+      - code: "17.01.03"
+        name: RPG Games
+      - code: "17.01.04"
+        name: Shooter & Battle Royale Games
+      - code: "17.01.05"
+        name: Sports & Racing Games
+      - code: "17.01.06"
+        name: Simulation & Idle Games
+      - code: "17.01.07"
+        name: Word, Trivia & Board Games
+      - code: "17.01.08"
+        name: Kids' Games
+  - code: "17.02"
+    name: PC & Console Games
+  - code: "17.03"
+    name: Social Casino Games
+  - code: "17.04"
+    name: Gaming Hardware
+    children:
+      - code: "17.04.01"
+        name: Game Consoles
+      - code: "17.04.02"
+        name: Gaming PCs & Peripherals
+  - code: "17.05"
+    name: Game Platforms & Subscriptions
+    children:
+      - code: "17.05.01"
+        name: PC Game Stores
+      - code: "17.05.02"
+        name: Game Subscriptions & Cloud Gaming
+      - code: "17.05.03"
+        name: Game Currency & Keys
+  - code: "17.06"
+    name: Esports

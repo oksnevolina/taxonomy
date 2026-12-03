@@ -1,0 +1,57 @@
+# Personal & Lifestyle Services
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "30"
+name: Personal & Lifestyle Services
+scope: Dating, weddings, salons and spas, childcare, genealogy, funeral and estate, astrology, coaching, rewards sites.
+sensitive: Dating
+children:
+  - code: "30.01"
+    name: Dating
+    children:
+      - code: "30.01.01"
+        name: Dating Apps
+      - code: "30.01.02"
+        name: Matchmaking Services
+  - code: "30.02"
+    name: Weddings & Events
+    children:
+      - code: "30.02.01"
+        name: Wedding Planning & Registries
+      - code: "30.02.02"
+        name: Event Venues & Planning
+  - code: "30.03"
+    name: Salons & Spas
+    children:
+      - code: "30.03.01"
+        name: Hair Salons & Barbers
+      - code: "30.03.02"
+        name: Nail, Brow & Waxing
+      - code: "30.03.03"
+        name: Spas & Massage
+      - code: "30.03.04"
+        name: Laser Hair Removal Clinics
+      - code: "30.03.05"
+        name: Tanning & Tattoo Studios
+  - code: "30.04"
+    name: Childcare
+    children:
+      - code: "30.04.01"
+        name: Daycare Centers
+      - code: "30.04.02"
+        name: Babysitter & Nanny Platforms
+  - code: "30.05"
+    name: Genealogy & DNA
+  - code: "30.06"
+    name: Funeral & Estate Planning
+    children:
+      - code: "30.06.01"
+        name: Funeral & Cremation Services
+      - code: "30.06.02"
+        name: Wills & Estate Planning
+  - code: "30.07"
+    name: Astrology & Spirituality
+  - code: "30.08"
+    name: Coaching & Self-Development
+  - code: "30.09"
+    name: Rewards & Survey Sites

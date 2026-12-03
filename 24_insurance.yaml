@@ -1,0 +1,41 @@
+# Insurance
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "24"
+name: Insurance
+scope: All insurance lines plus warranties and protection plans.
+sensitive: Finance
+children:
+  - code: "24.01"
+    name: Auto Insurance
+  - code: "24.02"
+    name: Home Insurance
+  - code: "24.03"
+    name: Life Insurance
+    children:
+      - code: "24.03.01"
+        name: Term Life Insurance
+      - code: "24.03.02"
+        name: Whole & Final Expense Life Insurance
+  - code: "24.04"
+    name: Health Insurance
+    children:
+      - code: "24.04.01"
+        name: Private Health Insurance
+      - code: "24.04.02"
+        name: Medicare Plans
+      - code: "24.04.03"
+        name: Dental Insurance
+  - code: "24.05"
+    name: Pet Insurance
+  - code: "24.06"
+    name: Travel Insurance
+  - code: "24.07"
+    name: Business Insurance
+  - code: "24.08"
+    name: Warranties & Protection Plans
+    children:
+      - code: "24.08.01"
+        name: Home Warranties
+      - code: "24.08.02"
+        name: Device Protection Plans

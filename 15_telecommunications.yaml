@@ -1,0 +1,13 @@
+# Telecommunications
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "15"
+name: Telecommunications
+scope: Mobile service, home internet and pay TV.
+children:
+  - code: "15.01"
+    name: Mobile Service
+  - code: "15.02"
+    name: Home Internet
+  - code: "15.03"
+    name: Pay TV

@@ -1,0 +1,120 @@
+# Home & Garden
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "12"
+name: Home & Garden
+scope: Furniture, mattresses and bedding, decor, kitchenware, appliances, home improvement, smart home, lawn and garden.
+children:
+  - code: "12.01"
+    name: Furniture
+    children:
+      - code: "12.01.01"
+        name: Living Room Furniture
+      - code: "12.01.02"
+        name: Bedroom & Dining Furniture
+      - code: "12.01.03"
+        name: Office & Gaming Chairs
+      - code: "12.01.04"
+        name: Outdoor Furniture
+  - code: "12.02"
+    name: Mattresses & Bedding
+    children:
+      - code: "12.02.01"
+        name: Mattresses
+      - code: "12.02.02"
+        name: Sheets, Duvets & Pillows
+      - code: "12.02.03"
+        name: Towels & Bath Linens
+  - code: "12.03"
+    name: Home Decor
+    children:
+      - code: "12.03.01"
+        name: Rugs
+      - code: "12.03.02"
+        name: Wall Art & Frames
+      - code: "12.03.03"
+        name: Lighting & Lamps
+      - code: "12.03.04"
+        name: Window Treatments
+      - code: "12.03.05"
+        name: Candles & Decorative Accents
+  - code: "12.04"
+    name: Kitchenware
+    children:
+      - code: "12.04.01"
+        name: Cookware & Bakeware
+      - code: "12.04.02"
+        name: Kitchen Tools & Gadgets
+      - code: "12.04.03"
+        name: Tableware & Drinkware
+  - code: "12.05"
+    name: Major Appliances
+    children:
+      - code: "12.05.01"
+        name: Refrigerators & Freezers
+      - code: "12.05.02"
+        name: Washers & Dryers
+      - code: "12.05.03"
+        name: Ovens, Ranges & Dishwashers
+      - code: "12.05.04"
+        name: Air Conditioning & Heating Systems
+      - code: "12.05.05"
+        name: Water Heaters
+  - code: "12.06"
+    name: Small Appliances
+    children:
+      - code: "12.06.01"
+        name: Coffee Machines
+      - code: "12.06.02"
+        name: Blenders & Food Processors
+      - code: "12.06.03"
+        name: Air Fryers & Multi-Cookers
+      - code: "12.06.04"
+        name: Stand Mixers & Toasters
+      - code: "12.06.05"
+        name: Vacuums & Floor Cleaners
+      - code: "12.06.06"
+        name: Fans, Heaters & Air Purifiers
+  - code: "12.07"
+    name: Home Improvement & Tools
+    children:
+      - code: "12.07.01"
+        name: Power Tools
+      - code: "12.07.02"
+        name: Hand Tools & Hardware
+      - code: "12.07.03"
+        name: Paint & Coatings
+      - code: "12.07.04"
+        name: Flooring & Tiles
+      - code: "12.07.05"
+        name: Kitchen & Bath Fixtures
+      - code: "12.07.06"
+        name: Doors & Windows
+      - code: "12.07.07"
+        name: Roofing & Building Materials
+      - code: "12.07.08"
+        name: Generators
+  - code: "12.08"
+    name: Smart Home & Security Devices
+    children:
+      - code: "12.08.01"
+        name: Smart Speakers & Hubs
+      - code: "12.08.02"
+        name: Security Cameras & Video Doorbells
+      - code: "12.08.03"
+        name: Smart Thermostats & Locks
+  - code: "12.09"
+    name: Lawn, Garden & Outdoor
+    children:
+      - code: "12.09.01"
+        name: Lawn Mowers & Outdoor Power Equipment
+      - code: "12.09.02"
+        name: Lawn Care & Fertilizers
+      - code: "12.09.03"
+        name: Plants & Seeds
+      - code: "12.09.04"
+        name: Grills & Outdoor Cooking
+      - code: "12.09.05"
+        name: Pools & Hot Tubs
+      - code: "12.09.06"
+        name: Garden Tools & Storage

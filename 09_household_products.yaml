@@ -1,0 +1,42 @@
+# Household Products
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "09"
+name: Household Products
+scope: Laundry, cleaning, paper, air care, food storage, pest control, batteries and light bulbs.
+children:
+  - code: "09.01"
+    name: Laundry Care
+    children:
+      - code: "09.01.01"
+        name: Laundry Detergent
+      - code: "09.01.02"
+        name: Fabric Softener & Scent Boosters
+  - code: "09.02"
+    name: Cleaning Products
+    children:
+      - code: "09.02.01"
+        name: Surface & Multi-Purpose Cleaners
+      - code: "09.02.02"
+        name: Dishwashing
+      - code: "09.02.03"
+        name: Bathroom & Toilet Cleaners
+      - code: "09.02.04"
+        name: Cleaning Tools & Mops
+  - code: "09.03"
+    name: Paper Products
+    children:
+      - code: "09.03.01"
+        name: Toilet Paper
+      - code: "09.03.02"
+        name: Paper Towels & Napkins
+      - code: "09.03.03"
+        name: Facial Tissues
+  - code: "09.04"
+    name: Air Care
+  - code: "09.05"
+    name: Food Storage & Wraps
+  - code: "09.06"
+    name: Pest Control
+  - code: "09.07"
+    name: Batteries & Light Bulbs

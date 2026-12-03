@@ -1,0 +1,63 @@
+# Education & Careers
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "27"
+name: Education & Careers
+scope: Higher education, online courses, language learning, K-12, learning apps, jobs and recruitment.
+children:
+  - code: "27.01"
+    name: Higher Education
+    children:
+      - code: "27.01.01"
+        name: Universities & Colleges
+      - code: "27.01.02"
+        name: Business Schools & MBAs
+      - code: "27.01.03"
+        name: Trade & Technical Schools
+  - code: "27.02"
+    name: Online Courses & Certifications
+    children:
+      - code: "27.02.01"
+        name: Online Course Platforms
+      - code: "27.02.02"
+        name: Coding & Tech Bootcamps
+      - code: "27.02.03"
+        name: Professional Certifications
+  - code: "27.03"
+    name: Language Learning
+  - code: "27.04"
+    name: K-12 & Tutoring
+    children:
+      - code: "27.04.01"
+        name: Tutoring & Test Prep
+      - code: "27.04.02"
+        name: Private & Online Schools
+      - code: "27.04.03"
+        name: Summer Camps & Enrichment
+  - code: "27.05"
+    name: Learning Apps & Tools
+    children:
+      - code: "27.05.01"
+        name: Kids' Learning Apps
+      - code: "27.05.02"
+        name: Study & Homework Tools
+      - code: "27.05.03"
+        name: Classroom & Learning Platforms
+  - code: "27.06"
+    name: Job Search & Recruitment
+    children:
+      - code: "27.06.01"
+        name: Job Boards
+      - code: "27.06.02"
+        name: Staffing & Recruitment Agencies
+      - code: "27.06.03"
+        name: Employer Hiring Campaigns
+  - code: "27.07"
+    name: Gig & Freelance Work
+    children:
+      - code: "27.07.01"
+        name: Freelance Marketplaces
+      - code: "27.07.02"
+        name: Gig Driver & Courier Recruitment
+  - code: "27.08"
+    name: Military Recruiting

@@ -1,0 +1,77 @@
+# Health & Pharma
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "07"
+name: Health & Pharma
+scope: OTC medicines, prescription drugs, supplements, medical devices and sexual wellness. Pharmacies are tagged here.
+sensitive: Health
+children:
+  - code: "07.01"
+    name: OTC Medicines
+    children:
+      - code: "07.01.01"
+        name: Pain Relief
+      - code: "07.01.02"
+        name: Cold, Flu & Allergy
+      - code: "07.01.03"
+        name: Digestive Health
+      - code: "07.01.04"
+        name: Sleep Aids
+      - code: "07.01.05"
+        name: First Aid & Topicals
+      - code: "07.01.06"
+        name: Eye & Ear Drops
+      - code: "07.01.07"
+        name: Smoking Cessation
+  - code: "07.02"
+    name: Prescription Drugs
+    children:
+      - code: "07.02.01"
+        name: Diabetes & Weight Management Rx
+      - code: "07.02.02"
+        name: Cardiovascular Rx
+      - code: "07.02.03"
+        name: Immunology & Dermatology Rx
+      - code: "07.02.04"
+        name: Oncology Rx
+      - code: "07.02.05"
+        name: Respiratory Rx
+      - code: "07.02.06"
+        name: Neurology & Mental Health Rx
+      - code: "07.02.07"
+        name: Vaccines
+      - code: "07.02.08"
+        name: Online Prescription Services
+  - code: "07.03"
+    name: Vitamins & Supplements
+    children:
+      - code: "07.03.01"
+        name: Multivitamins
+      - code: "07.03.02"
+        name: Specialty & Herbal Supplements
+      - code: "07.03.03"
+        name: Gut Health & Probiotics
+      - code: "07.03.04"
+        name: Weight Loss Supplements
+  - code: "07.04"
+    name: Medical Devices
+    children:
+      - code: "07.04.01"
+        name: Hearing Aids
+      - code: "07.04.02"
+        name: Diabetes Monitoring
+      - code: "07.04.03"
+        name: Home Health Monitors
+      - code: "07.04.04"
+        name: Home Test Kits
+      - code: "07.04.05"
+        name: Mobility & Orthopedic Aids
+      - code: "07.04.06"
+        name: Sleep Apnea Devices
+  - code: "07.05"
+    name: Sexual Wellness
+    children:
+      - code: "07.05.01"
+        name: Condoms & Contraception
+      - code: "07.05.02"
+        name: Lubricants & Intimacy Products

@@ -1,0 +1,41 @@
+# Retail & E-Commerce
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "04"
+name: Retail & E-Commerce
+scope: 'Only retailers that cannot be placed by product: multi-category marketplaces and stores, resale, deals/cashback, flowers and gifts.'
+children:
+  - code: "04.01"
+    name: Online Marketplaces
+    children:
+      - code: "04.01.01"
+        name: Multi-Category Marketplaces
+      - code: "04.01.02"
+        name: Classifieds & Local Marketplaces
+  - code: "04.02"
+    name: General Merchandise Stores
+  - code: "04.03"
+    name: Resale & Secondhand
+    children:
+      - code: "04.03.01"
+        name: Fashion Resale
+      - code: "04.03.02"
+        name: Refurbished Electronics
+      - code: "04.03.03"
+        name: Pawn Shops & Gold Buyers
+  - code: "04.04"
+    name: Deals & Cashback
+    children:
+      - code: "04.04.01"
+        name: Cashback & Rewards Apps
+      - code: "04.04.02"
+        name: Coupons & Deal Sites
+  - code: "04.05"
+    name: Flowers & Gifts
+    children:
+      - code: "04.05.01"
+        name: Flower Delivery
+      - code: "04.05.02"
+        name: Gift Baskets & Food Gifts
+      - code: "04.05.03"
+        name: Gift Cards

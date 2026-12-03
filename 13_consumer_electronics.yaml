@@ -1,0 +1,75 @@
+# Consumer Electronics
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "13"
+name: Consumer Electronics
+scope: Phones, computers, accessories, TVs, audio, wearables, cameras and drones.
+children:
+  - code: "13.01"
+    name: Mobile Phones
+  - code: "13.02"
+    name: Computers & Tablets
+    children:
+      - code: "13.02.01"
+        name: Laptops & Desktops
+      - code: "13.02.02"
+        name: Tablets
+      - code: "13.02.03"
+        name: E-Readers
+  - code: "13.03"
+    name: Accessories & Peripherals
+    children:
+      - code: "13.03.01"
+        name: Phone Cases & Chargers
+      - code: "13.03.02"
+        name: Keyboards, Mice & Webcams
+      - code: "13.03.03"
+        name: Storage & Memory
+      - code: "13.03.04"
+        name: PC Components
+      - code: "13.03.05"
+        name: Printers & Scanners
+      - code: "13.03.06"
+        name: Routers & Networking
+  - code: "13.04"
+    name: TV & Home Entertainment
+    children:
+      - code: "13.04.01"
+        name: Televisions
+      - code: "13.04.02"
+        name: Streaming Devices
+      - code: "13.04.03"
+        name: Projectors
+  - code: "13.05"
+    name: Audio
+    children:
+      - code: "13.05.01"
+        name: Headphones & Earbuds
+      - code: "13.05.02"
+        name: Speakers & Soundbars
+      - code: "13.05.03"
+        name: Hi-Fi & Turntables
+  - code: "13.06"
+    name: Wearables
+    children:
+      - code: "13.06.01"
+        name: Smartwatches
+      - code: "13.06.02"
+        name: Fitness Trackers & Smart Rings
+      - code: "13.06.03"
+        name: VR Headsets & Smart Glasses
+  - code: "13.07"
+    name: Cameras & Drones
+    children:
+      - code: "13.07.01"
+        name: Cameras & Lenses
+      - code: "13.07.02"
+        name: Action Cameras
+      - code: "13.07.03"
+        name: Drones
+      - code: "13.07.04"
+        name: Instant Cameras & Photo Printers
+      - code: "13.07.05"
+        name: Binoculars & Telescopes
+      - code: "13.07.06"
+        name: Dash Cams & GPS Devices

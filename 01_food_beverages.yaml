@@ -1,0 +1,180 @@
+# Food & Beverages
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "01"
+name: Food & Beverages
+scope: Packaged food, drinks (incl. alcohol), meal kits and baby food/formula. Grocery retailers are tagged here by what they sell.
+sensitive: Alcohol
+children:
+  - code: "01.01"
+    name: Snacks & Confectionery
+    children:
+      - code: "01.01.01"
+        name: Chips & Crisps
+      - code: "01.01.02"
+        name: Crackers & Pretzels
+      - code: "01.01.03"
+        name: Nuts & Trail Mix
+      - code: "01.01.04"
+        name: Snack Bars
+      - code: "01.01.05"
+        name: Popcorn
+      - code: "01.01.06"
+        name: Jerky & Meat Snacks
+      - code: "01.01.07"
+        name: Chocolate
+      - code: "01.01.08"
+        name: Candy
+      - code: "01.01.09"
+        name: Gum & Mints
+  - code: "01.02"
+    name: Bakery
+    children:
+      - code: "01.02.01"
+        name: Bread & Rolls
+      - code: "01.02.02"
+        name: Cookies & Biscuits
+      - code: "01.02.03"
+        name: Cakes & Pastries
+      - code: "01.02.04"
+        name: Tortillas & Wraps
+  - code: "01.03"
+    name: Breakfast & Cereal
+    children:
+      - code: "01.03.01"
+        name: Cold Cereal
+      - code: "01.03.02"
+        name: Oatmeal & Hot Cereal
+      - code: "01.03.03"
+        name: Granola & Muesli
+      - code: "01.03.04"
+        name: Spreads & Syrups
+  - code: "01.04"
+    name: Dairy & Eggs
+    children:
+      - code: "01.04.01"
+        name: Milk & Cream
+      - code: "01.04.02"
+        name: Cheese
+      - code: "01.04.03"
+        name: Yogurt
+      - code: "01.04.04"
+        name: Butter & Spreads
+      - code: "01.04.05"
+        name: Eggs
+  - code: "01.05"
+    name: Meat & Seafood
+    children:
+      - code: "01.05.01"
+        name: Fresh Meat & Poultry
+      - code: "01.05.02"
+        name: Deli & Processed Meat
+      - code: "01.05.03"
+        name: Canned & Packaged Seafood
+  - code: "01.06"
+    name: Frozen Foods
+    children:
+      - code: "01.06.01"
+        name: Frozen Meals
+      - code: "01.06.02"
+        name: Frozen Pizza
+      - code: "01.06.03"
+        name: Ice Cream & Frozen Desserts
+      - code: "01.06.04"
+        name: Frozen Vegetables & Potatoes
+      - code: "01.06.05"
+        name: Frozen Seafood & Breaded Products
+  - code: "01.07"
+    name: Packaged Meals
+    children:
+      - code: "01.07.01"
+        name: Pasta & Rice
+      - code: "01.07.02"
+        name: Sauces & Condiments
+      - code: "01.07.03"
+        name: Soups & Broths
+      - code: "01.07.04"
+        name: Canned Goods
+      - code: "01.07.05"
+        name: Baking Ingredients & Mixes
+      - code: "01.07.06"
+        name: Spices & Seasonings
+      - code: "01.07.07"
+        name: Cooking Oils
+      - code: "01.07.08"
+        name: Sweeteners
+      - code: "01.07.09"
+        name: Instant Noodles & Packaged Meals
+  - code: "01.08"
+    name: Fresh Produce
+  - code: "01.09"
+    name: Baby Food & Formula
+    children:
+      - code: "01.09.01"
+        name: Infant Formula
+      - code: "01.09.02"
+        name: Baby & Toddler Food
+  - code: "01.10"
+    name: Sports Nutrition
+    children:
+      - code: "01.10.01"
+        name: Protein Powders & Shakes
+      - code: "01.10.02"
+        name: Pre-Workout & Performance
+  - code: "01.11"
+    name: Meal Kits
+  - code: "01.12"
+    name: Non-Alcoholic Beverages
+    children:
+      - code: "01.12.01"
+        name: Soft Drinks
+      - code: "01.12.02"
+        name: Bottled & Sparkling Water
+      - code: "01.12.03"
+        name: Juices & Smoothies
+      - code: "01.12.04"
+        name: Energy Drinks
+      - code: "01.12.05"
+        name: Sports & Hydration Drinks
+      - code: "01.12.06"
+        name: Functional Drinks & Kombucha
+      - code: "01.12.07"
+        name: Drink Mixes & Cordials
+      - code: "01.12.08"
+        name: Non-Alcoholic Beer, Wine & Spirits
+  - code: "01.13"
+    name: Coffee & Tea
+    children:
+      - code: "01.13.01"
+        name: Ground & Whole Bean Coffee
+      - code: "01.13.02"
+        name: Coffee Pods & Instant Coffee
+      - code: "01.13.03"
+        name: Ready-to-Drink Coffee
+      - code: "01.13.04"
+        name: Tea
+  - code: "01.14"
+    name: Alcoholic Beverages
+    children:
+      - code: "01.14.01"
+        name: Beer
+      - code: "01.14.02"
+        name: Hard Seltzers & Ready-to-Drink
+      - code: "01.14.03"
+        name: Cider
+      - code: "01.14.04"
+        name: Wine
+      - code: "01.14.05"
+        name: Sparkling Wine & Champagne
+      - code: "01.14.06"
+        name: Vodka
+      - code: "01.14.07"
+        name: Whisky & Bourbon
+      - code: "01.14.08"
+        name: Tequila & Mezcal
+      - code: "01.14.09"
+        name: Rum
+      - code: "01.14.10"
+        name: Gin
+      - code: "01.14.11"
+        name: Liqueurs & Brandy

@@ -1,0 +1,32 @@
+# Tobacco, Vaping & Cannabis
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "03"
+name: Tobacco, Vaping & Cannabis
+scope: Cigarettes, heated tobacco, nicotine pouches, vapes, cannabis and CBD.
+sensitive: Tobacco & Cannabis
+children:
+  - code: "03.01"
+    name: Cigarettes & Heated Tobacco
+    children:
+      - code: "03.01.01"
+        name: Cigarettes
+      - code: "03.01.02"
+        name: Heated Tobacco
+      - code: "03.01.03"
+        name: Cigars & Pipe Tobacco
+      - code: "03.01.04"
+        name: Rolling Papers & Smoking Accessories
+  - code: "03.02"
+    name: Nicotine Pouches
+  - code: "03.03"
+    name: Vapes & E-Cigarettes
+  - code: "03.04"
+    name: Cannabis & CBD
+    children:
+      - code: "03.04.01"
+        name: Cannabis Products & Devices
+      - code: "03.04.02"
+        name: Cannabis Dispensaries & Delivery
+      - code: "03.04.03"
+        name: CBD & Hemp Products

@@ -1,0 +1,32 @@
+# Gambling & Betting
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "18"
+name: Gambling & Betting
+scope: Real-money betting, casino, poker, lottery, bingo, fantasy sports, sweepstakes casinos and prediction markets.
+sensitive: Gambling
+children:
+  - code: "18.01"
+    name: Sports Betting
+  - code: "18.02"
+    name: Online Casino & Poker
+    children:
+      - code: "18.02.01"
+        name: Online Casino
+      - code: "18.02.02"
+        name: Online Poker
+  - code: "18.03"
+    name: Casinos & Resorts
+  - code: "18.04"
+    name: Lottery & Bingo
+    children:
+      - code: "18.04.01"
+        name: Lotteries
+      - code: "18.04.02"
+        name: Bingo
+  - code: "18.05"
+    name: Fantasy Sports
+  - code: "18.06"
+    name: Sweepstakes Casinos
+  - code: "18.07"
+    name: Prediction Markets

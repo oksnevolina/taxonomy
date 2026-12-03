@@ -1,0 +1,70 @@
+# Sports, Fitness & Outdoors
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "19"
+name: Sports, Fitness & Outdoors
+scope: Sporting goods, fitness equipment, outdoor and hunting gear, gyms, fitness apps, sports leagues and events.
+sensitive: Weapons
+children:
+  - code: "19.01"
+    name: Sporting Goods
+    children:
+      - code: "19.01.01"
+        name: Team Sports Equipment
+      - code: "19.01.02"
+        name: Golf Equipment
+      - code: "19.01.03"
+        name: Racquet Sports Equipment
+      - code: "19.01.04"
+        name: Bicycles & Cycling Gear
+      - code: "19.01.05"
+        name: Water Sports Gear
+      - code: "19.01.06"
+        name: Winter Sports Equipment
+  - code: "19.02"
+    name: Fitness Equipment
+    children:
+      - code: "19.02.01"
+        name: Connected Fitness Equipment
+      - code: "19.02.02"
+        name: Home Gym Equipment
+  - code: "19.03"
+    name: Outdoor & Camping Gear
+    children:
+      - code: "19.03.01"
+        name: Camping & Hiking Gear
+      - code: "19.03.02"
+        name: Fishing Gear
+  - code: "19.04"
+    name: Hunting & Firearms
+    children:
+      - code: "19.04.01"
+        name: Firearms
+      - code: "19.04.02"
+        name: Ammunition
+      - code: "19.04.03"
+        name: Hunting Gear & Optics
+      - code: "19.04.04"
+        name: Archery
+      - code: "19.04.05"
+        name: Self-Defense Products
+  - code: "19.05"
+    name: Gyms & Fitness Classes
+    children:
+      - code: "19.05.01"
+        name: Gym Chains
+      - code: "19.05.02"
+        name: Fitness Studios
+  - code: "19.06"
+    name: Fitness Apps
+  - code: "19.07"
+    name: Sports Leagues, Teams & Events
+    children:
+      - code: "19.07.01"
+        name: Sports Leagues
+      - code: "19.07.02"
+        name: Sports Teams & Clubs
+      - code: "19.07.03"
+        name: Major Sporting Events
+      - code: "19.07.04"
+        name: Marathons & Participation Events

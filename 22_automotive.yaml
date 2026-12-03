@@ -1,0 +1,87 @@
+# Automotive
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "22"
+name: Automotive
+scope: Vehicles, dealers, parts and care, auto services, ride-hailing and car sharing, fuel and EV charging.
+children:
+  - code: "22.01"
+    name: Cars
+    children:
+      - code: "22.01.01"
+        name: Sedans & Hatchbacks
+      - code: "22.01.02"
+        name: SUVs & Crossovers
+      - code: "22.01.03"
+        name: Pickup Trucks
+      - code: "22.01.04"
+        name: Sports & Performance Cars
+      - code: "22.01.05"
+        name: Minivans
+  - code: "22.02"
+    name: Commercial Vehicles
+  - code: "22.03"
+    name: Motorcycles & Powersports
+    children:
+      - code: "22.03.01"
+        name: Motorcycles
+      - code: "22.03.02"
+        name: ATVs & Powersports
+  - code: "22.04"
+    name: RVs & Boats
+    children:
+      - code: "22.04.01"
+        name: RVs & Campervans
+      - code: "22.04.02"
+        name: Boats & Marine Engines
+  - code: "22.05"
+    name: E-Bikes & Scooters
+    children:
+      - code: "22.05.01"
+        name: E-Bikes
+      - code: "22.05.02"
+        name: E-Scooters & Shared Micromobility
+  - code: "22.06"
+    name: Car Dealers & Marketplaces
+  - code: "22.07"
+    name: Auto Parts, Tires & Care
+    children:
+      - code: "22.07.01"
+        name: Tires
+      - code: "22.07.02"
+        name: Motor Oil & Fluids
+      - code: "22.07.03"
+        name: Car Care Products
+      - code: "22.07.04"
+        name: Aftermarket Parts & Accessories
+      - code: "22.07.05"
+        name: Home EV Chargers
+  - code: "22.08"
+    name: Auto Services
+    children:
+      - code: "22.08.01"
+        name: Repair & Maintenance
+      - code: "22.08.02"
+        name: Car Wash
+      - code: "22.08.03"
+        name: Roadside Assistance
+      - code: "22.08.04"
+        name: Vehicle Warranties
+      - code: "22.08.05"
+        name: Auto Glass & Body Repair
+  - code: "22.09"
+    name: Ride-Hailing & Car Sharing
+    children:
+      - code: "22.09.01"
+        name: Ride-Hailing & Taxi
+      - code: "22.09.02"
+        name: Car Sharing
+      - code: "22.09.03"
+        name: Parking Apps
+  - code: "22.10"
+    name: Fuel & EV Charging
+    children:
+      - code: "22.10.01"
+        name: Fuel Stations
+      - code: "22.10.02"
+        name: Public EV Charging Networks

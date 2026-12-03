@@ -1,0 +1,63 @@
+# Healthcare Services
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "08"
+name: Healthcare Services
+scope: 'Care providers: hospitals, clinics, telehealth, mental health, dental, vision care, aesthetics, fertility, labs, senior care.'
+sensitive: Health
+children:
+  - code: "08.01"
+    name: Hospitals & Clinics
+    children:
+      - code: "08.01.01"
+        name: Hospitals & Health Systems
+      - code: "08.01.02"
+        name: Urgent Care & Walk-In Clinics
+      - code: "08.01.03"
+        name: Primary Care Practices
+      - code: "08.01.04"
+        name: Physical Therapy & Chiropractic
+      - code: "08.01.05"
+        name: Addiction Treatment
+  - code: "08.02"
+    name: Telehealth
+  - code: "08.03"
+    name: Mental Health
+    children:
+      - code: "08.03.01"
+        name: Online Therapy
+      - code: "08.03.02"
+        name: Meditation & Wellbeing Apps
+  - code: "08.04"
+    name: Dental
+    children:
+      - code: "08.04.01"
+        name: Dental Clinics
+      - code: "08.04.02"
+        name: Clear Aligners & Orthodontics
+  - code: "08.05"
+    name: Vision Care
+    children:
+      - code: "08.05.01"
+        name: Prescription Glasses
+      - code: "08.05.02"
+        name: Contact Lenses
+      - code: "08.05.03"
+        name: Eye Exams & Optical Stores
+      - code: "08.05.04"
+        name: Eye Surgery
+  - code: "08.06"
+    name: Aesthetic Medicine
+  - code: "08.07"
+    name: Weight Loss Programs
+  - code: "08.08"
+    name: Labs & Diagnostics
+  - code: "08.09"
+    name: Senior & Home Care
+    children:
+      - code: "08.09.01"
+        name: Home Care Services
+      - code: "08.09.02"
+        name: Senior Living Communities
+      - code: "08.09.03"
+        name: Medical Alert Systems

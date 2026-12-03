@@ -1,0 +1,79 @@
+# Technology & Software
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "14"
+name: Technology & Software
+scope: Consumer apps, security software, AI tools, website builders, business software, cloud and IT services.
+children:
+  - code: "14.01"
+    name: Consumer Software & Apps
+    children:
+      - code: "14.01.01"
+        name: Productivity Apps
+      - code: "14.01.02"
+        name: Creative & Design Apps
+      - code: "14.01.03"
+        name: Cloud Storage
+      - code: "14.01.04"
+        name: Messaging & Video Calling Apps
+  - code: "14.02"
+    name: Security & Privacy Software
+    children:
+      - code: "14.02.01"
+        name: Antivirus
+      - code: "14.02.02"
+        name: VPN
+      - code: "14.02.03"
+        name: Password Managers
+      - code: "14.02.04"
+        name: Identity Theft Protection
+      - code: "14.02.05"
+        name: Enterprise Cybersecurity
+  - code: "14.03"
+    name: AI Tools
+    children:
+      - code: "14.03.01"
+        name: AI Assistants & Chatbots
+      - code: "14.03.02"
+        name: AI Image, Video & Voice Tools
+      - code: "14.03.03"
+        name: AI Developer Platforms
+  - code: "14.04"
+    name: Websites & Hosting
+    children:
+      - code: "14.04.01"
+        name: Website Builders
+      - code: "14.04.02"
+        name: Domains & Web Hosting
+      - code: "14.04.03"
+        name: E-Commerce Platforms
+  - code: "14.05"
+    name: Business Software
+    children:
+      - code: "14.05.01"
+        name: CRM & Sales Software
+      - code: "14.05.02"
+        name: Marketing & Ad Tech Software
+      - code: "14.05.03"
+        name: Collaboration & Project Management
+      - code: "14.05.04"
+        name: Accounting & ERP Software
+      - code: "14.05.05"
+        name: HR & Payroll Software
+      - code: "14.05.06"
+        name: Customer Service & Communications Software
+      - code: "14.05.07"
+        name: Data & Analytics Software
+      - code: "14.05.08"
+        name: Developer Tools
+      - code: "14.05.09"
+        name: Document & E-Signature Software
+  - code: "14.06"
+    name: Cloud & IT Services
+    children:
+      - code: "14.06.01"
+        name: Cloud Platforms
+      - code: "14.06.02"
+        name: Enterprise Hardware & Networking
+      - code: "14.06.03"
+        name: IT Consulting & Outsourcing

@@ -1,0 +1,95 @@
+# Financial Services
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "23"
+name: Financial Services
+scope: Banking, cards, mortgages, loans, BNPL, investing, wealth, crypto, payments, credit and tax tools.
+sensitive: Finance
+children:
+  - code: "23.01"
+    name: Banking
+  - code: "23.02"
+    name: Credit Cards
+    children:
+      - code: "23.02.01"
+        name: Card Issuers
+      - code: "23.02.02"
+        name: Card Networks
+  - code: "23.03"
+    name: Mortgages
+    children:
+      - code: "23.03.01"
+        name: Home Purchase & Refinance
+      - code: "23.03.02"
+        name: Home Equity Loans
+      - code: "23.03.03"
+        name: Reverse Mortgages
+  - code: "23.04"
+    name: Loans
+    children:
+      - code: "23.04.01"
+        name: Personal Loans
+      - code: "23.04.02"
+        name: Auto Loans
+      - code: "23.04.03"
+        name: Student Loans
+      - code: "23.04.04"
+        name: Business Loans
+      - code: "23.04.05"
+        name: Payday & Short-Term Loans
+  - code: "23.05"
+    name: Buy Now Pay Later
+  - code: "23.06"
+    name: Investing & Trading
+    children:
+      - code: "23.06.01"
+        name: Online Brokers & Trading Apps
+      - code: "23.06.02"
+        name: Funds & ETFs
+      - code: "23.06.03"
+        name: Micro-Investing
+      - code: "23.06.04"
+        name: CFD & Forex Trading
+      - code: "23.06.05"
+        name: Precious Metals Investing
+  - code: "23.07"
+    name: Wealth & Retirement
+    children:
+      - code: "23.07.01"
+        name: Financial Advisors
+      - code: "23.07.02"
+        name: Retirement Plans & Pensions
+  - code: "23.08"
+    name: Cryptocurrency
+    children:
+      - code: "23.08.01"
+        name: Crypto Exchanges
+      - code: "23.08.02"
+        name: Crypto Wallets
+      - code: "23.08.03"
+        name: Crypto Projects & Tokens
+  - code: "23.09"
+    name: Payments & Money Transfer
+    children:
+      - code: "23.09.01"
+        name: Digital Wallets & P2P Payments
+      - code: "23.09.02"
+        name: International Money Transfer
+      - code: "23.09.03"
+        name: Merchant Payments & POS
+  - code: "23.10"
+    name: Credit & Debt Services
+    children:
+      - code: "23.10.01"
+        name: Credit Scores & Monitoring
+      - code: "23.10.02"
+        name: Debt Relief & Consolidation
+      - code: "23.10.03"
+        name: Credit Building & Repair
+  - code: "23.11"
+    name: Tax & Budgeting Tools
+    children:
+      - code: "23.11.01"
+        name: Tax Preparation
+      - code: "23.11.02"
+        name: Budgeting Apps

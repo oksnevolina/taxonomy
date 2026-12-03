@@ -1,0 +1,52 @@
+# Government, Non-Profit & Politics
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "29"
+name: Government, Non-Profit & Politics
+scope: Government campaigns, political advertisers, advocacy, charities and religious organizations.
+sensitive: Political
+children:
+  - code: "29.01"
+    name: Government & Public Services
+    children:
+      - code: "29.01.01"
+        name: Public Health Campaigns
+      - code: "29.01.02"
+        name: Public Safety Campaigns
+      - code: "29.01.03"
+        name: Government Agencies & Services
+  - code: "29.02"
+    name: Political Campaigns
+    children:
+      - code: "29.02.01"
+        name: Candidates
+      - code: "29.02.02"
+        name: Political Parties
+      - code: "29.02.03"
+        name: PACs & Fundraising Platforms
+      - code: "29.02.04"
+        name: Ballot Measures
+  - code: "29.03"
+    name: Advocacy & Issue Campaigns
+  - code: "29.04"
+    name: Charities & NGOs
+    children:
+      - code: "29.04.01"
+        name: Humanitarian & Disaster Relief
+      - code: "29.04.02"
+        name: Health & Medical Research Charities
+      - code: "29.04.03"
+        name: Animal & Environmental Charities
+      - code: "29.04.04"
+        name: Veterans & Children's Charities
+      - code: "29.04.05"
+        name: Fundraising Platforms
+  - code: "29.05"
+    name: Religious Organizations
+    children:
+      - code: "29.05.01"
+        name: Churches & Ministries
+      - code: "29.05.02"
+        name: Faith-Based Charities
+      - code: "29.05.03"
+        name: Faith & Prayer Apps

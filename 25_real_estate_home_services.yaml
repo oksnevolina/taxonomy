@@ -1,0 +1,67 @@
+# Real Estate & Home Services
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "25"
+name: Real Estate & Home Services
+scope: Property listings and agents, builders, rentals, commercial real estate, and home service providers.
+children:
+  - code: "25.01"
+    name: Property Listings & Agents
+    children:
+      - code: "25.01.01"
+        name: Property Portals
+      - code: "25.01.02"
+        name: Real Estate Agencies
+  - code: "25.02"
+    name: New Homes & Builders
+  - code: "25.03"
+    name: Rentals & Property Management
+    children:
+      - code: "25.03.01"
+        name: Rental Listings
+      - code: "25.03.02"
+        name: Property Management Companies
+  - code: "25.04"
+    name: Commercial Real Estate & Coworking
+    children:
+      - code: "25.04.01"
+        name: Commercial Real Estate Services
+      - code: "25.04.02"
+        name: Coworking & Flexible Offices
+  - code: "25.05"
+    name: Home Improvement & Repair
+    children:
+      - code: "25.05.01"
+        name: Remodeling Contractors
+      - code: "25.05.02"
+        name: Windows, Roofing & Siding Installers
+      - code: "25.05.03"
+        name: HVAC & Plumbing Services
+      - code: "25.05.04"
+        name: Handyman & Electrical Services
+      - code: "25.05.05"
+        name: Flooring Installation
+  - code: "25.06"
+    name: Home Maintenance (cleaning, pest, lawn)
+    children:
+      - code: "25.06.01"
+        name: House Cleaning
+      - code: "25.06.02"
+        name: Pest Control Services
+      - code: "25.06.03"
+        name: Lawn Care Services
+      - code: "25.06.04"
+        name: Water Treatment Services
+      - code: "25.06.05"
+        name: Laundry & Dry Cleaning Services
+  - code: "25.07"
+    name: Moving & Storage
+    children:
+      - code: "25.07.01"
+        name: Moving Services
+      - code: "25.07.02"
+        name: Self Storage
+  - code: "25.08"
+    name: Home Security Services
+  - code: "25.09"
+    name: Solar Installation

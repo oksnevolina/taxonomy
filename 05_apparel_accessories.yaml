@@ -1,0 +1,79 @@
+# Apparel & Accessories
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "05"
+name: Apparel & Accessories
+scope: Clothing, activewear, underwear, footwear, bags, jewelry, watches, sunglasses and fashion accessories.
+children:
+  - code: "05.01"
+    name: Clothing
+    children:
+      - code: "05.01.01"
+        name: Denim
+      - code: "05.01.02"
+        name: Outerwear
+      - code: "05.01.03"
+        name: Formal & Bridal Wear
+      - code: "05.01.04"
+        name: Workwear & Uniforms
+      - code: "05.01.05"
+        name: Swimwear
+      - code: "05.01.06"
+        name: Sleepwear & Loungewear
+      - code: "05.01.07"
+        name: Costumes
+  - code: "05.02"
+    name: Activewear
+  - code: "05.03"
+    name: Underwear & Lingerie
+    children:
+      - code: "05.03.01"
+        name: Lingerie & Bras
+      - code: "05.03.02"
+        name: Underwear
+      - code: "05.03.03"
+        name: Socks
+  - code: "05.04"
+    name: Footwear
+    children:
+      - code: "05.04.01"
+        name: Sneakers & Athletic Shoes
+      - code: "05.04.02"
+        name: Casual Shoes
+      - code: "05.04.03"
+        name: Boots
+      - code: "05.04.04"
+        name: Dress Shoes & Heels
+      - code: "05.04.05"
+        name: Sandals & Slippers
+  - code: "05.05"
+    name: Bags & Luggage
+    children:
+      - code: "05.05.01"
+        name: Handbags
+      - code: "05.05.02"
+        name: Luggage
+      - code: "05.05.03"
+        name: Backpacks
+      - code: "05.05.04"
+        name: Wallets & Small Leather Goods
+  - code: "05.06"
+    name: Jewelry & Watches
+    children:
+      - code: "05.06.01"
+        name: Jewelry
+      - code: "05.06.02"
+        name: Engagement & Wedding Rings
+      - code: "05.06.03"
+        name: Watches
+  - code: "05.07"
+    name: Sunglasses
+  - code: "05.08"
+    name: Fashion Accessories
+    children:
+      - code: "05.08.01"
+        name: Hats & Caps
+      - code: "05.08.02"
+        name: Belts, Scarves & Gloves
+      - code: "05.08.03"
+        name: Hair Accessories

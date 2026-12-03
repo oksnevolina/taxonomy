@@ -1,0 +1,43 @@
+# Travel & Hospitality
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "21"
+name: Travel & Hospitality
+scope: Airlines, hotels, rentals, OTAs, cruises, tours, rail and bus, car rental, attractions and tourism boards.
+children:
+  - code: "21.01"
+    name: Airlines
+  - code: "21.02"
+    name: Hotels & Resorts
+  - code: "21.03"
+    name: Vacation Rentals
+  - code: "21.04"
+    name: Online Travel Agencies
+  - code: "21.05"
+    name: Cruises
+  - code: "21.06"
+    name: Tours & Packages
+    children:
+      - code: "21.06.01"
+        name: Package Holidays
+      - code: "21.06.02"
+        name: Guided Tours
+      - code: "21.06.03"
+        name: Activities & Experiences
+      - code: "21.06.04"
+        name: Timeshares & Vacation Clubs
+  - code: "21.07"
+    name: Rail & Bus
+  - code: "21.08"
+    name: Car Rental
+  - code: "21.09"
+    name: Theme Parks & Attractions
+    children:
+      - code: "21.09.01"
+        name: Theme Parks
+      - code: "21.09.02"
+        name: Ski Resorts
+      - code: "21.09.03"
+        name: Zoos, Aquariums & Family Attractions
+  - code: "21.10"
+    name: Tourism Boards

@@ -1,0 +1,87 @@
+# Beauty & Personal Care
+# Rules: never change a code, never move or delete a node - add new nodes and
+# retire old ones (status: retired + replaced_by). New code:  py -m taxonomy next-code PARENT
+code: "06"
+name: Beauty & Personal Care
+scope: Makeup, skincare, hair care, fragrance, hygiene, oral care, feminine care, shaving/grooming and beauty devices.
+children:
+  - code: "06.01"
+    name: Makeup & Cosmetics
+    children:
+      - code: "06.01.01"
+        name: Face Makeup
+      - code: "06.01.02"
+        name: Eye Makeup
+      - code: "06.01.03"
+        name: Lip Makeup
+      - code: "06.01.04"
+        name: Nail Polish & Nail Care
+      - code: "06.01.05"
+        name: Makeup Tools & Brushes
+  - code: "06.02"
+    name: Skincare
+    children:
+      - code: "06.02.01"
+        name: Face Care
+      - code: "06.02.02"
+        name: Body Care & Lotions
+      - code: "06.02.03"
+        name: Sun Care & Self-Tan
+      - code: "06.02.04"
+        name: Acne Treatment
+  - code: "06.03"
+    name: Hair Care
+    children:
+      - code: "06.03.01"
+        name: Shampoo & Conditioner
+      - code: "06.03.02"
+        name: Hair Styling
+      - code: "06.03.03"
+        name: Hair Color
+      - code: "06.03.04"
+        name: Hair Loss & Regrowth
+  - code: "06.04"
+    name: Fragrance
+  - code: "06.05"
+    name: Personal Hygiene
+    children:
+      - code: "06.05.01"
+        name: Deodorant & Antiperspirant
+      - code: "06.05.02"
+        name: Body Wash & Soap
+  - code: "06.06"
+    name: Oral Care
+    children:
+      - code: "06.06.01"
+        name: Toothpaste & Mouthwash
+      - code: "06.06.02"
+        name: Toothbrushes & Electric Toothbrushes
+      - code: "06.06.03"
+        name: Teeth Whitening
+  - code: "06.07"
+    name: Feminine Care
+    children:
+      - code: "06.07.01"
+        name: Pads & Tampons
+      - code: "06.07.02"
+        name: Period Underwear & Cups
+      - code: "06.07.03"
+        name: Intimate Care
+  - code: "06.08"
+    name: Shaving & Grooming
+    children:
+      - code: "06.08.01"
+        name: Razors & Blades
+      - code: "06.08.02"
+        name: Electric Shavers & Trimmers
+      - code: "06.08.03"
+        name: Hair Removal Products
+      - code: "06.08.04"
+        name: Men's Skin & Beard Care
+  - code: "06.09"
+    name: Beauty Devices
+    children:
+      - code: "06.09.01"
+        name: Hair Dryers & Styling Tools
+      - code: "06.09.02"
+        name: Skincare & Hair Removal Devices

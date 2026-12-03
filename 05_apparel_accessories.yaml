@@ -72,14 +72,24 @@ children:
       - code: "05.05.04"
         name: Wallets & Small Leather Goods
   - code: "05.06"
-    name: Jewelry & Watches
+    name: Jewelry
     children:
       - code: "05.06.01"
         name: Jewelry
+        status: retired
+        replaced_by: "05.06"
       - code: "05.06.02"
         name: Engagement & Wedding Rings
       - code: "05.06.03"
         name: Watches
+        status: retired
+        replaced_by: "05.09"
+      - code: "05.06.04"
+        name: Necklaces & Pendants
+      - code: "05.06.05"
+        name: Bracelets
+      - code: "05.06.06"
+        name: Earrings
   - code: "05.07"
     name: Sunglasses
   - code: "05.08"
@@ -91,3 +101,5 @@ children:
         name: Belts, Scarves & Gloves
       - code: "05.08.03"
         name: Hair Accessories
+  - code: "05.09"
+    name: Watches

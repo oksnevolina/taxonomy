@@ -21,7 +21,7 @@ children:
       - code: "05.01.06"
         name: Sleepwear & Loungewear
       - code: "05.01.07"
-        name: Costumes
+        name: Costumes & Accessories
   - code: "05.02"
     name: Activewear
   - code: "05.03"
@@ -32,7 +32,7 @@ children:
       - code: "05.03.02"
         name: Underwear
       - code: "05.03.03"
-        name: Socks
+        name: Socks & Hosiery
   - code: "05.04"
     name: Footwear
     children:

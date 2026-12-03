@@ -98,8 +98,12 @@ children:
       - code: "05.08.01"
         name: Hats & Caps
       - code: "05.08.02"
-        name: Belts, Scarves & Gloves
+        name: Belts & Ties
       - code: "05.08.03"
         name: Hair Accessories
+      - code: "05.08.04"
+        name: Umbrellas
+      - code: "05.08.05"
+        name: Cold Weather Accessories
   - code: "05.09"
     name: Watches

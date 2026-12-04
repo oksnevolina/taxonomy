@@ -35,11 +35,11 @@ children:
     name: Security & Privacy Software
     children:
       - code: "14.02.01"
-        name: Antivirus
+        name: Antivirus & Internet Security
       - code: "14.02.02"
-        name: VPN
+        name: VPN & Privacy Tools
       - code: "14.02.03"
-        name: Password Managers
+        name: Password Managers & Authentication Services
       - code: "14.02.04"
         name: Identity Theft Protection
       - code: "14.02.05"

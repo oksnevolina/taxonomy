@@ -12,6 +12,17 @@ children:
         name: Productivity Apps
       - code: "14.01.02"
         name: Creative & Design Apps
+        children:
+          - code: "14.01.02.01"
+            name: Photo Editing
+          - code: "14.01.02.02"
+            name: Graphic Design & Illustration
+          - code: "14.01.02.03"
+            name: Video Editing
+          - code: "14.01.02.04"
+            name: 3D Modeling & CAD
+          - code: "14.01.02.05"
+            name: Music & Audio Production
       - code: "14.01.03"
         name: Cloud Storage
       - code: "14.01.04"

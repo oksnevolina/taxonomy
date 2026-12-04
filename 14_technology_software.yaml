@@ -27,6 +27,10 @@ children:
         name: Cloud Storage
       - code: "14.01.04"
         name: Messaging & Video Calling Apps
+      - code: "14.01.05"
+        name: Browsers & Search
+      - code: "14.01.06"
+        name: Weather, Maps & Navigation Apps
   - code: "14.02"
     name: Security & Privacy Software
     children:

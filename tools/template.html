@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIS Product Taxonomy</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1b1f24; --muted:#667085; --faint:#98a2b3;
+  --line:#e4e7ec; --hover:#f2f4f7; --sel:#e8f0fe; --sel-ink:#1a56db; --accent:#1a56db;
+  --l1:#0f2a4a; --mark:#fff1a8; --warn-bg:#fff4e5; --warn-ink:#9a4a00;
+  --ret-bg:#f2f4f7; --ret-ink:#667085;
+  --add-bg:#dcfce7; --add-ink:#166534; --chg-bg:#fef3c7; --chg-ink:#92400e; --del-bg:#fee2e2; --del-ink:#991b1b;
+  --bar:#c7d7f5; --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1115; --panel:#171a20; --ink:#e6e8eb; --muted:#9aa4b2; --faint:#6b7480;
+    --line:#2a2f37; --hover:#1f232a; --sel:#1d2a44; --sel-ink:#8ab4ff; --accent:#8ab4ff;
+    --l1:#cfe0ff; --mark:#5c4b00; --warn-bg:#3a2a12; --warn-ink:#ffc078;
+    --ret-bg:#232830; --ret-ink:#9aa4b2;
+    --add-bg:#12341f; --add-ink:#86efac; --chg-bg:#3a2e0c; --chg-ink:#fcd34d; --del-bg:#3b1515; --del-ink:#fca5a5;
+    --bar:#2b3f66; --shadow:none; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 20px 40px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:6px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.pill{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;
+  background:var(--sel);color:var(--sel-ink)}
+.meta{color:var(--muted);font-size:13px;margin-bottom:16px}
+.meta b{color:var(--ink);font-weight:600}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.search{position:relative;flex:1 1 280px;max-width:520px}
+.search input{width:100%;padding:9px 34px 9px 12px;border:1px solid var(--line);border-radius:8px;
+  background:var(--panel);color:var(--ink);font:inherit;outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.search kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%);font:11px ui-monospace,Consolas,monospace;
+  color:var(--faint);border:1px solid var(--line);border-radius:4px;padding:0 5px;pointer-events:none}
+.search input:focus+kbd,.search input:not(:placeholder-shown)+kbd{display:none}
+button{font:inherit;font-size:13px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;
+  background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{background:var(--hover)}
+select{font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+.toggle{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none;padding:0 4px}
+.count{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+#tree{padding:6px 0;min-height:200px;overflow-x:auto}
+ul{list-style:none;margin:0;padding:0}
+ul ul{margin-left:22px;border-left:1px solid var(--line)}
+li.collapsed>ul{display:none}
+body:not(.show-retired) li.retired{display:none}
+.row{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 6px;cursor:pointer;border-radius:6px;margin:0 6px}
+.row:hover{background:var(--hover)}
+.row.sel{background:var(--sel)}
+.row.sel .name{color:var(--sel-ink)}
+.chev{width:18px;height:18px;flex:none;display:grid;place-items:center;color:var(--faint);transition:transform .12s}
+li:not(.collapsed)>.row .chev{transform:rotate(90deg)}
+li.leaf>.row .chev{visibility:hidden}
+.code{font:12px ui-monospace,Consolas,monospace;color:var(--faint);min-width:64px;white-space:nowrap}
+.name{flex:1;min-width:0}
+.lv1>.row{padding-block:7px}
+.lv1>.row .name{font-weight:650;color:var(--l1)}
+.lv2>.row .name{font-weight:550}
+li.retired>.row .name{text-decoration:line-through;color:var(--ret-ink);font-weight:400}
+.n{font-size:12px;color:var(--faint)}
+.tag{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--warn-bg);color:var(--warn-ink);white-space:nowrap}
+.tag.ret{background:var(--ret-bg);color:var(--ret-ink)}
+.tag.c-add{background:var(--add-bg);color:var(--add-ink)}
+.tag.c-chg{background:var(--chg-bg);color:var(--chg-ink)}
+.tag.c-ret{background:var(--ret-bg);color:var(--ret-ink)}
+.tag.c-del{background:var(--del-bg);color:var(--del-ink)}
+.changes{font-size:13px;color:var(--muted);margin:-8px 0 14px}
+.changes b{color:var(--ink)}
+.warn{font-size:13px;background:var(--del-bg);color:var(--del-ink);border-radius:8px;padding:8px 12px;margin:0 0 14px}
+.chlist{margin:0;padding:0;list-style:none;font-size:13px}
+.chlist li{display:flex;gap:8px;align-items:baseline;padding:3px 0}
+mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+#detail{position:sticky;top:16px;padding:18px;max-height:calc(100vh - 32px);overflow:auto}
+@media (max-width:860px){#detail{position:static;max-height:none}}
+.crumbs{font-size:12px;color:var(--muted);margin-bottom:6px}
+.crumbs a,dd a{color:var(--muted);text-decoration:none;cursor:pointer}
+.crumbs a:hover,dd a:hover{color:var(--accent);text-decoration:underline}
+dd a{color:var(--accent)}
+#detail h2{font-size:19px;margin:0 0 10px;line-height:1.25}
+#detail h2.ret{text-decoration:line-through;color:var(--ret-ink)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0 0 14px;font-size:13px}
+dt{color:var(--muted)} dd{margin:0}
+.scope{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:14px}
+.sub{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:14px 0 6px}
+.kids a{display:flex;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;cursor:pointer}
+.kids a:hover{background:var(--hover)}
+.kids a.ret span:first-child{text-decoration:line-through;color:var(--ret-ink)}
+.bars a{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:5px 8px;border-radius:6px;cursor:pointer;color:var(--ink);text-decoration:none}
+.bars a:hover{background:var(--hover)}
+.bar{grid-column:1/-1;height:5px;border-radius:3px;background:var(--bar)}
+.actions{display:flex;gap:8px;margin-top:10px}
+.foot{margin-top:14px;font-size:12px;color:var(--faint)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>BIS Product Taxonomy</h1>
+    <span class="pill" id="ver"></span>
+  </header>
+  <div class="meta" id="meta"></div>
+  <div class="changes" id="changesLine"></div>
+  <div class="warn" id="warn" hidden></div>
+  <div class="toolbar">
+    <div class="search">
+      <input id="q" type="search" placeholder="Search categories or codes…" autocomplete="off" aria-label="Search">
+      <kbd>/</kbd>
+    </div>
+    <select id="sort" aria-label="Sort">
+      <option value="code">Sort by code</option>
+      <option value="name">Sort by name (A–Z)</option>
+      <option value="size">Sort by size</option>
+    </select>
+    <button id="expand">Expand all</button>
+    <button id="collapse">Collapse all</button>
+    <label class="toggle" id="chgToggle" hidden><input type="checkbox" id="onlyChanges"> <span id="chgLabel"></span></label>
+    <label class="toggle" id="retToggle" hidden><input type="checkbox" id="showRetired"> <span id="retLabel"></span></label>
+    <span class="count" id="hits"></span>
+  </div>
+  <div class="grid">
+    <div class="card"><div id="tree"></div></div>
+    <aside class="card" id="detail"></aside>
+  </div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+const META = /*__META__*/null;
+const LEVEL = {1:"L1 Category",2:"L2 Subcategory",3:"L3 Product Type"};
+const PLURAL = {1:"L1 Categories",2:"L2 Subcategories",3:"L3 Product Types"};
+const lvl = n => LEVEL[n] || `L${n} node`;
+const lvls = n => PLURAL[n] || `L${n} nodes`;
+
+// ---------- index ----------
+const all = [];
+(function index(nodes, parent){
+  for (const n of nodes){ n.parent = parent; all.push(n); index(n.children, n); }
+})(DATA, null);
+const byId = new Map(all.map(n => [n.id, n]));
+const replaces = new Map();                       // code -> retired nodes it replaces
+all.filter(n => n.retired && n.replaced_by).forEach(n => {
+  if (!replaces.has(n.replaced_by)) replaces.set(n.replaced_by, []);
+  replaces.get(n.replaced_by).push(n);
+});
+const pathOf = n => { const p=[]; for(let x=n;x;x=x.parent) p.unshift(x); return p; };
+const live = n => !n.retired;
+const kids = n => n.children.filter(c => showRetired || live(c));
+const desc = n => n.children.filter(live).reduce((s,c)=>s+1+desc(c),0);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let showRetired = false, onlyChanges = false;
+const KIND = {Added:"c-add",Renamed:"c-chg",Updated:"c-chg",Retired:"c-ret",Deleted:"c-del","Un-retired":"c-del"};
+const LABEL = {Added:"new",Renamed:"renamed",Updated:"updated",Retired:"newly retired","Un-retired":"un-retired"};
+const changeTags = n => [...new Set((n.changes||[]).map(c => c.change))]
+  .map(k => `<span class="tag ${KIND[k]}">${LABEL[k]||k.toLowerCase()}</span>`).join("");
+
+const nActive = all.filter(live).length, nRetired = all.length - nActive;
+const maxLevel = Math.max(...all.map(n => n.level));
+const perLevel = [];
+for (let l = 1; l <= maxLevel; l++){
+  const c = all.filter(n => live(n) && n.level === l).length;
+  if (c) perLevel.push(`<b>${c}</b> ${l<=3 ? lvls(l).replace(/^L\d /,"").toLowerCase() : `L${l} nodes`}`);
+}
+document.getElementById("ver").textContent = "v" + META.version;
+document.getElementById("meta").innerHTML = `<b>${nActive}</b> nodes · ` + perLevel.join(" · ") +
+  (nRetired ? ` · <b>${nRetired}</b> retired` : "");
+document.getElementById("foot").textContent = `Source: ${META.source} · generated ${META.generated}`;
+const nChanged = all.filter(n => n.changes).length;
+document.getElementById("changesLine").innerHTML = META.base
+  ? `Since <b>${esc(META.base)}</b>: ${esc(META.summary)}`
+  : "No earlier version to compare with.";
+if (META.deleted && META.deleted.length){
+  const w = document.getElementById("warn");
+  w.hidden = false;
+  w.textContent = `Deleted since ${META.base} (not allowed - retire instead): ` + META.deleted.join("; ");
+}
+if (nChanged){
+  document.getElementById("chgToggle").hidden = false;
+  document.getElementById("chgLabel").textContent = `Only changes (${nChanged})`;
+}
+if (nRetired){
+  document.getElementById("retToggle").hidden = false;
+  document.getElementById("retLabel").textContent = `Show retired (${nRetired})`;
+}
+
+// ---------- build tree DOM ----------
+const treeEl = document.getElementById("tree");
+const CHEV = '<svg width="10" height="10" viewBox="0 0 10 10"><path d="M3 1.5 6.5 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function build(nodes){
+  const ul = document.createElement("ul");
+  for (const n of nodes){
+    const li = document.createElement("li");
+    li.className = `lv${Math.min(n.level,3)} collapsed` + (n.retired ? " retired" : "");
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = `<span class="chev">${CHEV}</span><span class="code">${esc(n.id||"")}</span>`+
+      `<span class="name"></span>`+
+      (n.retired ? `<span class="tag ret">retired → ${esc(n.replaced_by||"?")}</span>` : "")+
+      (n.sensitive ? `<span class="tag">${esc(n.sensitive)}</span>` : "")+
+      changeTags(n)+
+      `<span class="n"></span>`;
+    row.querySelector(".chev").addEventListener("click", e => { e.stopPropagation(); li.classList.toggle("collapsed"); });
+    row.addEventListener("click", () => select(n));
+    row.addEventListener("dblclick", () => li.classList.toggle("collapsed"));
+    li.appendChild(row);
+    n.li = li; n.row = row; n.nameEl = row.querySelector(".name"); n.countEl = row.querySelector(".n");
+    n.nameEl.textContent = n.name;
+    if (n.children.length) li.appendChild(build(n.children));
+    ul.appendChild(li);
+  }
+  return ul;
+}
+treeEl.appendChild(build(DATA));
+function refreshCounts(){
+  for (const n of all){
+    const k = kids(n).length;
+    n.li.classList.toggle("leaf", k === 0);
+    n.countEl.textContent = k ? k : "";
+  }
+}
+refreshCounts();
+
+// ---------- selection & detail ----------
+let current = null;
+const detail = document.getElementById("detail");
+function reveal(n){ for(let x=n.parent;x;x=x.parent) x.li.classList.remove("collapsed"); }
+function setRetired(on){
+  showRetired = on;
+  document.getElementById("showRetired").checked = on;
+  document.body.classList.toggle("show-retired", on);
+  refreshCounts(); search();
+  current ? select(current) : overview();
+}
+function select(n, scroll){
+  if (current) current.row.classList.remove("sel");
+  current = n;
+  if (!n){ history.replaceState(null,"",location.pathname); return overview(); }
+  if (n.retired && !showRetired) return setRetired(true);
+  n.row.classList.add("sel");
+  reveal(n);
+  n.li.classList.remove("collapsed");
+  if (scroll) n.row.scrollIntoView({block:"center"});
+  history.replaceState(null,"","#"+encodeURIComponent(n.id));
+  const p = pathOf(n);
+  const link = c => byId.has(c) ? `<a data-id="${esc(c)}">${esc(c)} ${esc(byId.get(c).name)}</a>` : esc(c);
+  const reps = replaces.get(n.id) || [];
+  const ks = kids(n);
+  detail.innerHTML =
+    `<div class="crumbs"><a data-home>All</a>` +
+      p.slice(0,-1).map(x=>` › <a data-id="${esc(x.id)}">${esc(x.name)}</a>`).join("") + `</div>` +
+    `<h2 class="${n.retired ? "ret" : ""}">${esc(n.name)}</h2>` +
+    `<dl><dt>Code</dt><dd><code>${esc(n.id||"—")}</code></dd>` +
+    `<dt>Level</dt><dd>${lvl(n.level)}</dd>` +
+    (n.retired ? `<dt>Status</dt><dd><span class="tag ret">Retired</span></dd><dt>Replaced by</dt><dd>${link(n.replaced_by)}</dd>` : "") +
+    (reps.length ? `<dt>Replaces</dt><dd>${reps.map(r => link(r.id)).join("<br>")}</dd>` : "") +
+    (desc(n) ? `<dt>Contains</dt><dd>${n.children.filter(live).length} direct · ${desc(n)} total</dd>` : "") +
+    (n.sensitive ? `<dt>Sensitive</dt><dd><span class="tag">${esc(n.sensitive)}</span></dd>` : "") +
+    `</dl>` +
+    (n.changes ? `<div class="sub">Changed since ${esc(META.base)}</div><ul class="chlist">` +
+      n.changes.map(c => `<li><span class="tag ${KIND[c.change]}">${LABEL[c.change]||c.change}</span><span>${esc(c.text)}</span></li>`).join("") +
+      `</ul>` : "") +
+    (n.scope ? `<div class="sub">Scope</div><div class="scope">${esc(n.scope)}</div>` : "") +
+    `<div class="sub">Full path</div><div class="scope">${esc(p.map(x=>x.name).join(" > "))}</div>` +
+    `<div class="actions"><button id="copy">Copy path</button><button id="copylink">Copy code</button></div>` +
+    (ks.length ? `<div class="sub">${lvls(n.level+1)}</div><div class="kids">` +
+      ks.map(c=>`<a data-id="${esc(c.id)}" class="${c.retired ? "ret" : ""}"><span>${esc(c.name)}</span><span class="n">${esc(c.id)}</span></a>`).join("") +
+      `</div>` : "");
+  wire();
+  const copy = (txt, b) => navigator.clipboard?.writeText(txt).then(()=>{ const t=b.textContent; b.textContent="Copied"; setTimeout(()=>b.textContent=t,1200); });
+  detail.querySelector("#copy").onclick = e => copy(p.map(x=>x.name).join(" > "), e.target);
+  detail.querySelector("#copylink").onclick = e => copy(n.id, e.target);
+}
+function overview(){
+  const roots = DATA.filter(live);
+  const max = Math.max(1, ...roots.map(desc));
+  detail.innerHTML =
+    `<h2>Overview</h2><div class="count">Categories by number of active nodes. Click to open.</div>` +
+    `<div class="bars" style="margin-top:10px">` +
+    [...roots].sort((a,b)=>desc(b)-desc(a)).map(n =>
+      `<a data-id="${esc(n.id)}"><span>${esc(n.name)}</span><span class="n">${n.children.filter(live).length} · ${desc(n)}</span>` +
+      `<span class="bar" style="width:${(desc(n)/max*100).toFixed(1)}%"></span></a>`).join("") +
+    `</div><div class="foot">Numbers: direct children · all nodes below.</div>`;
+  wire();
+}
+function wire(){
+  detail.querySelectorAll("[data-id]").forEach(a => a.onclick = () => select(byId.get(a.dataset.id), true));
+  detail.querySelectorAll("[data-home]").forEach(a => a.onclick = () => select(null));
+}
+
+// ---------- expand / collapse / retired toggle ----------
+const setAll = c => all.forEach(n => n.children.length && n.li.classList.toggle("collapsed", c));
+document.getElementById("expand").onclick = () => setAll(false);
+document.getElementById("collapse").onclick = () => { setAll(true); if (current) reveal(current); };
+document.getElementById("showRetired").onchange = e => setRetired(e.target.checked);
+document.getElementById("onlyChanges").onchange = e => {
+  onlyChanges = e.target.checked;
+  if (onlyChanges && all.some(n => n.changes && n.retired) && !showRetired) setRetired(true); else search();
+};
+
+// ---------- sorting ----------
+const codeKey = id => (id||"").split(".").map(Number);
+const byCode = (a,b) => { const x=codeKey(a.id), y=codeKey(b.id);
+  for (let i=0;i<Math.max(x.length,y.length);i++){ const d=(x[i]??-1)-(y[i]??-1); if (d) return d; } return 0; };
+const SORTS = {
+  code: byCode,
+  name: (a,b) => a.name.localeCompare(b.name, undefined, {sensitivity:"base"}) || byCode(a,b),
+  size: (a,b) => (desc(b) - desc(a)) || byCode(a,b),
+};
+function sortTree(mode){
+  const cmp = SORTS[mode] || byCode;
+  const order = list => { list.sort(cmp); list.forEach(n => n.li.parentElement.appendChild(n.li)); };
+  order(DATA);
+  all.forEach(n => n.children.length && order(n.children));
+  current ? select(current) : overview();
+}
+document.getElementById("sort").onchange = e => sortTree(e.target.value);
+
+// ---------- search ----------
+const q = document.getElementById("q"), hits = document.getElementById("hits");
+let saved = null, empty = null;
+function hl(text, term){
+  const i = text.toLowerCase().indexOf(term);
+  return i < 0 ? esc(text) : esc(text.slice(0,i)) + "<mark>" + esc(text.slice(i,i+term.length)) + "</mark>" + esc(text.slice(i+term.length));
+}
+function search(){
+  const term = q.value.trim().toLowerCase();
+  if (!term && !onlyChanges){
+    all.forEach(n => { n.li.hidden = false; n.nameEl.textContent = n.name; });
+    if (saved){ all.forEach(n => n.li.classList.toggle("collapsed", saved.get(n))); saved = null; }
+    if (empty){ empty.remove(); empty = null; }
+    hits.textContent = ""; return;
+  }
+  if (!saved) saved = new Map(all.map(n => [n, n.li.classList.contains("collapsed")]));
+  const show = new Set(); let m = 0;
+  for (const n of all){
+    const visible = showRetired || pathOf(n).every(live);
+    const hit = visible && (!onlyChanges || n.changes) &&
+      (!term || n.name.toLowerCase().includes(term) || (n.id||"").toLowerCase().startsWith(term));
+    n.nameEl.innerHTML = term ? hl(n.name, term) : esc(n.name);
+    if (hit){ m++; for (let x=n;x;x=x.parent) show.add(x); }
+  }
+  all.forEach(n => { n.li.hidden = !show.has(n); if (n.children.length) n.li.classList.toggle("collapsed", !n.children.some(c=>show.has(c))); });
+  hits.textContent = m ? `${m} ${term ? "match"+(m>1?"es":"") : "changed node"+(m>1?"s":"")}` : "";
+  if (!m && !empty){ empty = document.createElement("div"); empty.className="empty"; empty.textContent="No categories match."; treeEl.appendChild(empty); }
+  if (m && empty){ empty.remove(); empty = null; }
+}
+q.addEventListener("input", search);
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== q){ e.preventDefault(); q.focus(); q.select(); }
+  if (e.key === "Escape" && document.activeElement === q){ q.value=""; search(); q.blur(); }
+});
+
+// ---------- initial state ----------
+const start = byId.get(decodeURIComponent(location.hash.slice(1)));
+start ? select(start, true) : overview();
+</script>
+</body>
+</html>

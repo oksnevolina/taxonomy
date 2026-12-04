@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BIS taxonomy - one L1 file",
+  "description": "What a valid node looks like. PyCharm uses this to mark mistakes while you type.",
+  "allOf": [
+    { "$ref": "#/definitions/node" },
+    {
+      "properties": {
+        "code": {
+          "pattern": "^\\d{2}$",
+          "description": "L1 code: two digits, e.g. \"05\". Must match the start of the file name."
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "code": {
+      "type": "string",
+      "pattern": "^\\d{2}(\\.\\d{2})*$",
+      "description": "Node ID: two digits per level, in quotes, e.g. \"05.01.08\". Never change it."
+    },
+    "node": {
+      "type": "object",
+      "required": ["code", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "code": { "$ref": "#/definitions/code" },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!.* > ).+$",
+          "description": "Display name. May be reworded. Must not contain ' > '."
+        },
+        "scope": { "type": "string", "description": "Optional: what is included." },
+        "sensitive": { "type": "string", "description": "Optional: sensitive-category flag." },
+        "status": {
+          "enum": ["active", "retired"],
+          "description": "Leave out for active nodes. 'retired' needs replaced_by."
+        },
+        "replaced_by": {
+          "$ref": "#/definitions/code",
+          "description": "Only on retired nodes: the active code its creatives belong to now."
+        },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/node" }
+        }
+      },
+      "if": { "required": ["status"], "properties": { "status": { "const": "retired" } } },
+      "then": { "required": ["replaced_by"] },
+      "else": { "not": { "required": ["replaced_by"] } }
+    }
+  }
+}

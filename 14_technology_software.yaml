@@ -44,6 +44,8 @@ children:
         name: Identity Theft Protection
       - code: "14.02.05"
         name: Enterprise Cybersecurity
+      - code: "14.02.06"
+        name: Parental Control Software
   - code: "14.03"
     name: AI Tools
     children:

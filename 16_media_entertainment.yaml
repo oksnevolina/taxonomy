@@ -57,6 +57,8 @@ children:
         name: Audiobooks
       - code: "16.06.03"
         name: E-Books & Reading Apps
+      - code: "16.06.04"
+        name: Comics & Manga
   - code: "16.07"
     name: News & Magazines
     children:
@@ -70,7 +72,7 @@ children:
     name: Social Media
     children:
       - code: "16.08.01"
-        name: Social Networks
+        name: Social Networks & Online Communities
       - code: "16.08.02"
         name: Short Video & Creator Platforms
   - code: "16.09"
@@ -84,3 +86,6 @@ children:
         name: Theatre & Shows
       - code: "16.09.04"
         name: Museums & Exhibitions
+  - code: "16.10"
+    name: Shows & Series
+    order: 3

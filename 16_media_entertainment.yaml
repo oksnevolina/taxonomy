@@ -7,6 +7,7 @@ scope: Streaming, TV channels, movies, music, radio/podcasts, books, news, socia
 children:
   - code: "16.01"
     name: Video Streaming
+    order: 1
     children:
       - code: "16.01.01"
         name: On-Demand Streaming
@@ -16,6 +17,7 @@ children:
         name: Sports Streaming
   - code: "16.02"
     name: TV Channels
+    order: 2
     children:
       - code: "16.02.01"
         name: Broadcast Networks

@@ -18,7 +18,7 @@ import yaml
 
 from build import ROOT, flatten, latest_tag, load_at
 
-KEYS = {"code", "name", "scope", "sensitive", "status", "replaced_by", "children"}
+KEYS = {"code", "name", "scope", "sensitive", "status", "replaced_by", "order", "children"}
 CODE = re.compile(r"\d{2}(\.\d{2})*")
 
 
@@ -130,6 +130,10 @@ def check_files(problems: Problems) -> dict[str, dict]:
             if parent is None and code and not path.name.startswith(f"{code}_"):
                 problems.warn(path.name, line, f"file name should start with {code}_")
 
+            order = node.get("order")
+            if order is not None and (not isinstance(order, int) or isinstance(order, bool) or order < 1):
+                problems.error(path.name, line, f"{label}: order must be a whole number from 1, e.g. order: 3")
+
             status = _s(node.get("status")) or "active"
             replaced_by = _s(node.get("replaced_by"))
             if status not in ("active", "retired"):
@@ -150,7 +154,7 @@ def check_files(problems: Problems) -> dict[str, dict]:
             if children is not None and not isinstance(children, list):
                 problems.error(path.name, line, f"{label}: children must be a list ('- code: ...' items)")
                 return
-            siblings = {}
+            siblings, orders = {}, {}
             for child in children or []:
                 if not isinstance(child, dict):
                     problems.error(path.name, line, f"{label}: a child is not a node: {child!r}")
@@ -163,6 +167,12 @@ def check_files(problems: Problems) -> dict[str, dict]:
                         problems.warn(path.name, f"line {child.get('__line__', '?')}",
                                       f"two active nodes named '{cname}' under {label}")
                     siblings[key] = True
+                o = child.get("order")
+                if isinstance(o, int) and not isinstance(o, bool):
+                    if o in orders:
+                        problems.warn(path.name, f"line {child.get('__line__', '?')}",
+                                      f"order {o} is used twice under {label} ({orders[o]} and {_s(child.get('code'))})")
+                    orders[o] = _s(child.get("code"))
 
         walk(data, None)
     return nodes

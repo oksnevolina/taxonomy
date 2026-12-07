@@ -37,6 +37,11 @@
           "enum": ["active", "retired"],
           "description": "Leave out for active nodes. 'retired' needs replaced_by."
         },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optional: display position among its siblings (1 = first). Nodes without it follow, by code."
+        },
         "replaced_by": {
           "$ref": "#/definitions/code",
           "description": "Only on retired nodes: the active code its creatives belong to now."

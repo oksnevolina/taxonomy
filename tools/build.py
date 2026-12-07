@@ -3,7 +3,7 @@
     py tools/build.py                  compare with the latest version tag
     py tools/build.py --since v1.1     compare with a specific tag or commit
 
-Writes output/taxonomy.html and output/taxonomy.xlsx. Changes since the
+Writes output/taxonomy_<branch>.html and .xlsx (one pair per branch). Changes since the
 compared version are marked in both (added, renamed, retired, updated).
 """
 from __future__ import annotations
@@ -12,6 +12,7 @@ import argparse
 import datetime as dt
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 import yaml
@@ -22,7 +23,7 @@ OUT = ROOT / "output"
 
 # change types, in report order; the last two break the rules
 ORDER = ["Added", "Renamed", "Retired", "Updated", "Deleted", "Un-retired"]
-FIELDS = (("scope", "scope"), ("sensitive", "sensitive"), ("replaced_by", "replaced by"))
+FIELDS = (("scope", "scope"), ("sensitive", "sensitive"), ("replaced_by", "replaced by"), ("order", "order"))
 
 
 # ---------------------------------------------------------------- reading
@@ -73,18 +74,29 @@ def flatten(roots: list[dict]) -> list[dict]:
         rec = {"code": _s(node.get("code")), "name": name, "parent": parent, "level": len(path),
                "path": path, "full_path": " > ".join(path), "scope": _s(node.get("scope")),
                "sensitive": _s(node.get("sensitive")), "status": _s(node.get("status")) or "active",
-               "replaced_by": _s(node.get("replaced_by"))}
+               "replaced_by": _s(node.get("replaced_by")), "order": _order(node)}
         out.append(rec)
-        for child in node.get("children") or []:
+        for child in sorted(node.get("children") or [], key=display_key):
             walk(child, rec["code"], path)
 
-    for root in roots:
+    for root in sorted(roots, key=display_key):
         walk(root, None, [])
     return out
 
 
 def code_key(code):
     return [int(p) if p.isdigit() else 10**6 for p in (code or "").split(".")]
+
+
+def _order(node):
+    v = node.get("order")
+    return v if isinstance(v, int) and not isinstance(v, bool) else None
+
+
+def display_key(node):
+    """Siblings with 'order' come first in that order, the rest follow by code."""
+    o = _order(node)
+    return (o if o is not None else 10**6, code_key(_s(node.get("code"))))
 
 
 # ---------------------------------------------------------------- changes
@@ -146,7 +158,7 @@ def nest(flat, changed):
     items = {}
     for r in flat:
         node = {"id": r["code"], "name": r["name"], "level": r["level"], "parent": r["parent"], "children": []}
-        for k in ("scope", "replaced_by"):          # the sensitive label is left out of the page
+        for k in ("scope", "replaced_by", "order"):  # the sensitive label is left out of the page
             if r[k]:
                 node[k] = r[k]
         if r["status"] != "active":
@@ -158,9 +170,10 @@ def nest(flat, changed):
     for node in items.values():
         parent = items.get(node.pop("parent"))
         (parent["children"] if parent else roots).append(node)
+    key = lambda c: (c.get("order", 10**6), code_key(c["id"]))
     for node in items.values():
-        node["children"].sort(key=lambda c: code_key(c["id"]))
-    return sorted(roots, key=lambda c: code_key(c["id"]))
+        node["children"].sort(key=key)
+    return sorted(roots, key=key)
 
 
 def write_html(flat, changes, meta, path: Path):
@@ -211,17 +224,17 @@ def write_excel(flat, changes, meta, path: Path):
     ws = wb.active
     ws.title = "Tree"
     rows, kinds = [], []
-    for r in sorted(flat, key=lambda r: code_key(r["code"])):
+    for r in flat:                                  # display order (see flatten)
         cs = changed.get(r["code"], [])
         levels = r["path"] + [None] * (depth - len(r["path"]))
-        rows.append([r["code"], *levels, r["full_path"], r["level"], r["status"], r["replaced_by"],
+        rows.append([r["code"], *levels, r["full_path"], r["level"], r["order"], r["status"], r["replaced_by"],
                      r["sensitive"], r["scope"],
                      ", ".join(dict.fromkeys(c["change"] for c in cs)) or None,
                      "; ".join(describe(c) for c in cs) or None])
         kinds.append(min((c["change"] for c in cs), key=ORDER.index) if cs else None)
-    sheet(ws, ["Node ID", *level_names, "Full Path", "Level", "Status", "Replaced By", "Sensitive",
+    sheet(ws, ["Node ID", *level_names, "Full Path", "Level", "Order", "Status", "Replaced By", "Sensitive",
                "Scope", f"Change since {base}", "What changed"],
-          rows, [10, *[24] * depth, 60, 7, 9, 12, 12, 40, 18, 50], lambda i: kinds[i])
+          rows, [10, *[24] * depth, 60, 7, 7, 9, 12, 12, 40, 18, 50], lambda i: kinds[i])
 
     ws = wb.create_sheet("Changes")
     sheet(ws, ["Change", "Node ID", "Full Path", "Field", "Before", "After"],
@@ -231,7 +244,7 @@ def write_excel(flat, changes, meta, path: Path):
         ws.append([f"No changes since {base}."])
 
     ws = wb.create_sheet("About")
-    info = [("Version", meta["version"]), ("Compared with", base), ("Changes", meta["summary"]),
+    info = [("Version", meta["version"]), ("Branch", meta["branch"]), ("Compared with", base), ("Changes", meta["summary"]),
             ("Active nodes", sum(r["status"] == "active" for r in flat)),
             ("Retired nodes", sum(r["status"] != "active" for r in flat)),
             ("Generated", meta["generated"]), ("Source", meta["source"]), (None, None),
@@ -252,17 +265,23 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--since", help="tag or commit to compare with (default: the latest version tag)")
     a = ap.parse_args(argv)
+    sys.stdout.reconfigure(errors="replace")     # some consoles can't print →
 
     flat = flatten(load_working())
     base = a.since or latest_tag()
     changes = diff(flatten(load_at(base)), flat) if base else []
     version = (base or "v0").lstrip("v") + (" + changes" if changes or not base else "")
-    meta = {"version": version, "base": base, "summary": summary(changes),
+    try:
+        branch = git("branch", "--show-current").strip() or "detached"
+    except RuntimeError:
+        branch = "no-git"
+    meta = {"version": version, "base": base, "branch": branch, "summary": summary(changes),
             "source": "YAML files in version_control", "generated": dt.date.today().isoformat(),
             "deleted": [f"{c['code']} {c['path']}" for c in changes if c["change"] == "Deleted"]}
 
     OUT.mkdir(exist_ok=True)
-    html, xlsx = OUT / "taxonomy.html", OUT / "taxonomy.xlsx"
+    stem = "taxonomy_" + "".join(ch if ch.isalnum() or ch in "-_." else "_" for ch in branch)
+    html, xlsx = OUT / f"{stem}.html", OUT / f"{stem}.xlsx"
     write_html(flat, changes, meta, html)
     try:
         write_excel(flat, changes, meta, xlsx)

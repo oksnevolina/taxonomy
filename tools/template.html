@@ -121,6 +121,7 @@ dt{color:var(--muted)} dd{margin:0}
       <kbd>/</kbd>
     </div>
     <select id="sort" aria-label="Sort">
+      <option value="order">Sort by set order</option>
       <option value="code">Sort by code</option>
       <option value="name">Sort by name (A–Z)</option>
       <option value="size">Sort by size</option>
@@ -174,7 +175,7 @@ for (let l = 1; l <= maxLevel; l++){
   const c = all.filter(n => live(n) && n.level === l).length;
   if (c) perLevel.push(`<b>${c}</b> ${l<=3 ? lvls(l).replace(/^L\d /,"").toLowerCase() : `L${l} nodes`}`);
 }
-document.getElementById("ver").textContent = "v" + META.version;
+document.getElementById("ver").textContent = "v" + META.version + (META.branch ? " · " + META.branch : "");
 document.getElementById("meta").innerHTML = `<b>${nActive}</b> nodes · ` + perLevel.join(" · ") +
   (nRetired ? ` · <b>${nRetired}</b> retired` : "");
 document.getElementById("foot").textContent = `Source: ${META.source} · generated ${META.generated}`;
@@ -314,13 +315,15 @@ document.getElementById("onlyChanges").onchange = e => {
 const codeKey = id => (id||"").split(".").map(Number);
 const byCode = (a,b) => { const x=codeKey(a.id), y=codeKey(b.id);
   for (let i=0;i<Math.max(x.length,y.length);i++){ const d=(x[i]??-1)-(y[i]??-1); if (d) return d; } return 0; };
+const byOrder = (a,b) => ((a.order ?? Infinity) - (b.order ?? Infinity)) || byCode(a,b);
 const SORTS = {
+  order: byOrder,
   code: byCode,
   name: (a,b) => a.name.localeCompare(b.name, undefined, {sensitivity:"base"}) || byCode(a,b),
   size: (a,b) => (desc(b) - desc(a)) || byCode(a,b),
 };
 function sortTree(mode){
-  const cmp = SORTS[mode] || byCode;
+  const cmp = SORTS[mode] || byOrder;
   const order = list => { list.sort(cmp); list.forEach(n => n.li.parentElement.appendChild(n.li)); };
   order(DATA);
   all.forEach(n => n.children.length && order(n.children));

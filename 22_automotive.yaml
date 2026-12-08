@@ -45,6 +45,9 @@ children:
         name: E-Scooters & Shared Micromobility
   - code: "22.06"
     name: Car Dealers & Marketplaces
+    children:
+      - code: "22.06.01"
+        name: Car Valuation & Vehicle History
   - code: "22.07"
     name: Auto Parts, Tires & Care
     children:

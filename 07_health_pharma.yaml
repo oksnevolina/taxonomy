@@ -87,3 +87,5 @@ children:
         name: Lubricants & Intimacy Products
       - code: "07.05.03"
         name: Sexual Health Treatments
+  - code: "07.06"
+    name: Pharmacies & Drugstores

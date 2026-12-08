@@ -108,4 +108,5 @@ children:
       - code: "05.08.05"
         name: Cold Weather Accessories
   - code: "05.09"
+    order: 6
     name: Watches

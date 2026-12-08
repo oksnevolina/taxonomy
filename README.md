@@ -16,7 +16,8 @@ This answers `05.01.08`: the next free code under 05.01. Leave out the parent fo
 Retired codes and codes from earlier versions are never reused. Keep codes in quotes in the YAML: `code: "05.01.08"`.
 
 **Display order.** Nodes show sorted by code. To show one in another place among its siblings, add `order: 3`
-(shown 3rd; the others move down one). Only that node needs a number. Only the display changes, never the code.
+(shown 3rd; the others move down one). Retired siblings count as places too. Only that node needs a number.
+Only the display changes, never the code.
 
 ## Check your changes
 ```powershell
@@ -48,7 +49,15 @@ Then, whenever you want to see the tree:
 py tools/build.py
 ```
 This writes two files to `output\` (Git ignores this folder):
-- `taxonomy.html` is a clickable tree. Open it in a browser. Tick **Only changes** to see just what changed.
-- `taxonomy.xlsx` has the whole tree, a **Changes** sheet and an **About** sheet. Changed rows are coloured.
+- `taxonomy_<branch>.html` is a clickable tree. Open it in a browser. Tick **Only changes** to see just what changed.
+- `taxonomy_<branch>.xlsx` has the whole tree, a **Changes** sheet and an **About** sheet. Changed rows are coloured.
 
 Changes are counted since the latest version tag. To compare with another version: `py tools/build.py --since v1.1`.
+
+## Share one category in Slack
+```powershell
+py tools/slack.py 07
+```
+Copies category 07 as Slack text to the clipboard (and saves it as `output\slack_07_<branch>.txt`). Paste it into
+Slack. L2s are bold, new nodes get :new:, renames :pencil2: with the old name, retired nodes are struck through.
+Add `--changes` to show only the changed nodes and their parents.

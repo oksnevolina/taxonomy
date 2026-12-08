@@ -76,10 +76,10 @@ def flatten(roots: list[dict]) -> list[dict]:
                "sensitive": _s(node.get("sensitive")), "status": _s(node.get("status")) or "active",
                "replaced_by": _s(node.get("replaced_by")), "order": _order(node)}
         out.append(rec)
-        for child in sorted(node.get("children") or [], key=display_key):
+        for child in arrange(node.get("children") or [], _order, lambda c: _s(c.get("code"))):
             walk(child, rec["code"], path)
 
-    for root in sorted(roots, key=display_key):
+    for root in arrange(roots, _order, lambda c: _s(c.get("code"))):
         walk(root, None, [])
     return out
 
@@ -93,10 +93,14 @@ def _order(node):
     return v if isinstance(v, int) and not isinstance(v, bool) else None
 
 
-def display_key(node):
-    """Siblings with 'order' come first in that order, the rest follow by code."""
-    o = _order(node)
-    return (o if o is not None else 10**6, code_key(_s(node.get("code"))))
+def arrange(items, get_order, get_code):
+    """Display order of siblings: sorted by code, then each node with 'order: N' is put in place N
+    (the others move down; a number past the end means last)."""
+    out = sorted((i for i in items if get_order(i) is None), key=lambda i: code_key(get_code(i)))
+    for i in sorted((i for i in items if get_order(i) is not None),
+                    key=lambda i: (get_order(i), code_key(get_code(i)))):
+        out.insert(min(get_order(i) - 1, len(out)), i)
+    return out
 
 
 # ---------------------------------------------------------------- changes
@@ -170,10 +174,10 @@ def nest(flat, changed):
     for node in items.values():
         parent = items.get(node.pop("parent"))
         (parent["children"] if parent else roots).append(node)
-    key = lambda c: (c.get("order", 10**6), code_key(c["id"]))
+    place = lambda lst: arrange(lst, lambda c: c.get("order"), lambda c: c["id"])
     for node in items.values():
-        node["children"].sort(key=key)
-    return sorted(roots, key=key)
+        node["children"] = place(node["children"])
+    return place(roots)
 
 
 def write_html(flat, changes, meta, path: Path):

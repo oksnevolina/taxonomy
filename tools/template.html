@@ -315,16 +315,24 @@ document.getElementById("onlyChanges").onchange = e => {
 const codeKey = id => (id||"").split(".").map(Number);
 const byCode = (a,b) => { const x=codeKey(a.id), y=codeKey(b.id);
   for (let i=0;i<Math.max(x.length,y.length);i++){ const d=(x[i]??-1)-(y[i]??-1); if (d) return d; } return 0; };
-const byOrder = (a,b) => ((a.order ?? Infinity) - (b.order ?? Infinity)) || byCode(a,b);
+// set order: by code, then each node with order N is put in place N (same rule as build.py)
+const arrange = list => {
+  const out = list.filter(n => n.order == null).sort(byCode);
+  list.filter(n => n.order != null).sort((a,b) => (a.order - b.order) || byCode(a,b))
+      .forEach(n => out.splice(Math.min(n.order - 1, out.length), 0, n));
+  return out;
+};
 const SORTS = {
-  order: byOrder,
   code: byCode,
   name: (a,b) => a.name.localeCompare(b.name, undefined, {sensitivity:"base"}) || byCode(a,b),
   size: (a,b) => (desc(b) - desc(a)) || byCode(a,b),
 };
 function sortTree(mode){
-  const cmp = SORTS[mode] || byOrder;
-  const order = list => { list.sort(cmp); list.forEach(n => n.li.parentElement.appendChild(n.li)); };
+  const cmp = SORTS[mode];
+  const order = list => {
+    list.splice(0, list.length, ...(cmp ? list.sort(cmp) : arrange(list)));
+    list.forEach(n => n.li.parentElement.appendChild(n.li));
+  };
   order(DATA);
   all.forEach(n => n.children.length && order(n.children));
   current ? select(current) : overview();

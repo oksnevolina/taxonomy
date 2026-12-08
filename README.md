@@ -15,8 +15,8 @@ py tools/next_code.py 05.01
 This answers `05.01.08`: the next free code under 05.01. Leave out the parent for a new L1.
 Retired codes and codes from earlier versions are never reused. Keep codes in quotes in the YAML: `code: "05.01.08"`.
 
-**Display order.** Nodes show sorted by code. To show one elsewhere among its siblings, add `order: 3`
-(1 = first). Siblings with `order` come first, the rest follow by code. Only the display changes, never the code.
+**Display order.** Nodes show sorted by code. To show one in another place among its siblings, add `order: 3`
+(shown 3rd; the others move down one). Only that node needs a number. Only the display changes, never the code.
 
 ## Check your changes
 ```powershell

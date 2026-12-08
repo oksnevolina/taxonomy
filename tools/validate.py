@@ -173,6 +173,9 @@ def check_files(problems: Problems) -> dict[str, dict]:
                         problems.warn(path.name, f"line {child.get('__line__', '?')}",
                                       f"order {o} is used twice under {label} ({orders[o]} and {_s(child.get('code'))})")
                     orders[o] = _s(child.get("code"))
+                    if o > len(children):
+                        problems.warn(path.name, f"line {child.get('__line__', '?')}",
+                                      f"order {o} is past the end ({len(children)} nodes under {label}) - shown last")
 
         walk(data, None)
     return nodes

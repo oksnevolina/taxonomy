@@ -18,6 +18,8 @@ children:
         name: Sports & Performance Cars
       - code: "22.01.05"
         name: Minivans
+      - code: "22.01.06"
+        name: Electric Vehicles
   - code: "22.02"
     name: Commercial Vehicles
   - code: "22.03"

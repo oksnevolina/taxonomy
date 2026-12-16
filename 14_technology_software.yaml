@@ -47,7 +47,7 @@ children:
       - code: "14.02.05"
         name: Enterprise Cybersecurity
       - code: "14.02.06"
-        name: Parental Control Software
+        name: Parental Control & Screen Time
   - code: "14.03"
     name: AI Tools
     children:

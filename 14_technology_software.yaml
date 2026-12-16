@@ -12,23 +12,44 @@ children:
         name: Productivity Apps
       - code: "14.01.02"
         name: Creative & Design Apps
+        children:
+          - code: "14.01.02.01"
+            name: Photo Editing
+          - code: "14.01.02.02"
+            name: Graphic Design & Illustration
+          - code: "14.01.02.03"
+            name: Video Editing
+          - code: "14.01.02.04"
+            name: 3D Modeling & CAD
+          - code: "14.01.02.05"
+            name: Music & Audio Production
       - code: "14.01.03"
         name: Cloud Storage
       - code: "14.01.04"
         name: Messaging & Video Calling Apps
+      - code: "14.01.05"
+        name: Browsers & Search
+      - code: "14.01.06"
+        name: Weather Apps
+      - code: "14.01.07"
+        name: Maps & Navigation Apps
   - code: "14.02"
     name: Security & Privacy Software
     children:
       - code: "14.02.01"
-        name: Antivirus
+        name: Antivirus & Internet Security
+        status: retired
+        replaced_by: "14.02.05"
       - code: "14.02.02"
-        name: VPN
+        name: VPN & Privacy Tools
       - code: "14.02.03"
-        name: Password Managers
+        name: Password Managers & Authentication Services
       - code: "14.02.04"
         name: Identity Theft Protection
       - code: "14.02.05"
-        name: Enterprise Cybersecurity
+        name: Antivirus & Cybersecurity
+      - code: "14.02.06"
+        name: Parental Control & Screen Time
   - code: "14.03"
     name: AI Tools
     children:
@@ -77,3 +98,5 @@ children:
         name: Enterprise Hardware & Networking
       - code: "14.06.03"
         name: IT Consulting & Outsourcing
+      - code: "14.06.04"
+        name: IT Management Software

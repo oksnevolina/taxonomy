@@ -72,7 +72,7 @@ children:
     name: Social Media
     children:
       - code: "16.08.01"
-        name: Social Networks & Online Communities
+        name: Social Networks
       - code: "16.08.02"
         name: Short Video & Creator Platforms
   - code: "16.09"

@@ -38,6 +38,8 @@ children:
     children:
       - code: "14.02.01"
         name: Antivirus & Internet Security
+        status: retired
+        replaced_by: "14.02.05"
       - code: "14.02.02"
         name: VPN & Privacy Tools
       - code: "14.02.03"
@@ -45,7 +47,7 @@ children:
       - code: "14.02.04"
         name: Identity Theft Protection
       - code: "14.02.05"
-        name: Enterprise Cybersecurity
+        name: Antivirus & Cybersecurity
       - code: "14.02.06"
         name: Parental Control & Screen Time
   - code: "14.03"

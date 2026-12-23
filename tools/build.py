@@ -325,8 +325,9 @@ def main(argv=None):
     except PermissionError:
         raise SystemExit(f"{xlsx.name} is open in Excel - close it and run again")
     print(f"Version {version} ({len(flat)} nodes). Since {base or 'the start'}: {summary(changes)}")
-    for c in changes:
-        print(f"  {c['change']:<10} {c['code']:<10} {describe(c)}")
+    for c in changes:                                 # the full list is in the Excel's Changes sheet
+        if c["change"] in ("Deleted", "Un-retired"):  # against the rules
+            print(f"  {c['change']:<10} {c['code']:<10} {describe(c)}")
     print(f"Wrote {html.relative_to(ROOT)} and {xlsx.relative_to(ROOT)}"
           + (f" - only {', '.join(only)} (whole tree: --all)" if only else " - whole tree"))
     if only and (other := changed_elsewhere(only)):

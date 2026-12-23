@@ -233,6 +233,7 @@ function refreshCounts(){
   }
 }
 refreshCounts();
+if (DATA.length === 1) DATA[0].li.classList.remove("collapsed");   // one category: show it opened
 
 // ---------- selection & detail ----------
 let current = null;

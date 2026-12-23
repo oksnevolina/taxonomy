@@ -1,6 +1,9 @@
 """Build the taxonomy viewer (HTML) and an Excel export from the YAML files.
 
-    py tools/build.py                  compare with the latest version tag
+    py tools/build.py                  on main: the whole tree; on a review branch
+                                       (NN_...): only category NN
+    py tools/build.py --all            the whole tree, on any branch
+    py tools/build.py --only 07 14     only these categories, on any branch
     py tools/build.py --since v1.1     compare with a specific tag or commit
 
 Writes output/taxonomy_<branch>.html and .xlsx (one pair per branch). Changes since the
@@ -11,6 +14,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -265,20 +269,47 @@ def write_excel(flat, changes, meta, path: Path):
 
 
 # ---------------------------------------------------------------- main
+def l1_of(code):
+    return (code or "").split(".")[0]
+
+
+def changed_elsewhere(only) -> list[str]:
+    """YAML files outside `only` that this branch changes compared with main (committed or not)."""
+    try:
+        files = set(git("diff", "--name-only", "main...HEAD").splitlines())
+        files |= set(git("diff", "--name-only", "HEAD").splitlines())
+    except RuntimeError:                              # no main branch, no commits yet
+        return []
+    return sorted(f for f in files if re.fullmatch(r"\d{2}_[^/]*\.yaml", f) and f[:2] not in only)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--since", help="tag or commit to compare with (default: the latest version tag)")
+    pick = ap.add_mutually_exclusive_group()
+    pick.add_argument("--all", action="store_true", help="the whole tree, also on a review branch")
+    pick.add_argument("--only", nargs="+", metavar="NN", help="only these L1 categories, e.g. --only 07 14")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(errors="replace")     # some consoles can't print →
 
     flat = flatten(load_working())
     base = a.since or latest_tag()
     changes = diff(flatten(load_at(base)), flat) if base else []
-    version = (base or "v0").lstrip("v") + (" + changes" if changes or not base else "")
     try:
         branch = git("branch", "--show-current").strip() or "detached"
     except RuntimeError:
         branch = "no-git"
+
+    # which categories: --only, else the one the branch is named after (07_..._review), else all
+    l1s = {r["code"] for r in flat if r["level"] == 1}
+    named = re.match(r"(\d{2})_", branch)
+    only = [c.zfill(2) for c in a.only] if a.only else [named[1]] if named and named[1] in l1s and not a.all else []
+    if unknown := [c for c in only if c not in l1s]:
+        raise SystemExit(f"There is no L1 {', '.join(unknown)}")
+    if only:
+        flat = [r for r in flat if l1_of(r["code"]) in only]
+        changes = [c for c in changes if l1_of(c["code"]) in only]
+    version = (base or "v0").lstrip("v") + (" + changes" if changes or not base else "")
     meta = {"version": version, "base": base, "branch": branch, "summary": summary(changes),
             "source": "YAML files in version_control", "generated": dt.date.today().isoformat(),
             "deleted": [f"{c['code']} {c['path']}" for c in changes if c["change"] == "Deleted"]}
@@ -294,7 +325,10 @@ def main(argv=None):
     print(f"Version {version} ({len(flat)} nodes). Since {base or 'the start'}: {summary(changes)}")
     for c in changes:
         print(f"  {c['change']:<10} {c['code']:<10} {describe(c)}")
-    print(f"Wrote {html.relative_to(ROOT)} and {xlsx.relative_to(ROOT)}")
+    print(f"Wrote {html.relative_to(ROOT)} and {xlsx.relative_to(ROOT)}"
+          + (f" - only {', '.join(only)} (whole tree: --all)" if only else " - whole tree"))
+    if only and (other := changed_elsewhere(only)):
+        print(f"Note: this branch also changes {', '.join(other)} - not in these files")
 
 
 if __name__ == "__main__":

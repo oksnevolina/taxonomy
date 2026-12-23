@@ -49,7 +49,8 @@ Then, whenever you want to see the tree:
 py tools/build.py
 ```
 On `main` you get the whole tree. On a review branch you get only its category, taken from the branch name
-(`07_health_pharma_review` → 07). For the whole tree on a branch add `--all`; to pick categories: `--only 07 14`.
+(`07_health_pharma_review` → 07). For the whole tree on a branch add `--all`; to pick categories: `--only 07 14`
+(saved separately, as `taxonomy_<branch>_only_07_14`).
 
 This writes two files to `output\` (Git ignores this folder):
 - `taxonomy_<branch>.html` is a clickable tree. Open it in a browser. Tick **Only changes** to see just what changed.

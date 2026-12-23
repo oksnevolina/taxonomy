@@ -6,7 +6,7 @@
     py tools/build.py --only 07 14     only these categories, on any branch
     py tools/build.py --since v1.1     compare with a specific tag or commit
 
-Writes output/taxonomy_<branch>.html and .xlsx (one pair per branch). Changes since the
+Writes output/taxonomy_<branch>.html and .xlsx (one pair per branch; --only adds _only_NN). Changes since the
 compared version are marked in both (added, renamed, retired, updated).
 """
 from __future__ import annotations
@@ -316,6 +316,8 @@ def main(argv=None):
 
     OUT.mkdir(exist_ok=True)
     stem = "taxonomy_" + "".join(ch if ch.isalnum() or ch in "-_." else "_" for ch in branch)
+    if a.only:                                        # own files, so the branch's usual ones are kept
+        stem += "_only_" + "_".join(only)
     html, xlsx = OUT / f"{stem}.html", OUT / f"{stem}.xlsx"
     write_html(flat, changes, meta, html)
     try:

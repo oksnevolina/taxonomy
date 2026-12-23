@@ -5,18 +5,18 @@ code: "02"
 name: Restaurants and Delivery
 children:
   - code: "02.01"
-    name: Quick Service & Fast Casual Restaurants
+    name: Fast Food
     children:
       - code: "02.01.01"
-        name: Burger
+        name: Burgers
       - code: "02.01.02"
         name: Pizza
       - code: "02.01.03"
-        name: Chicken & Grill
+        name: Chicken
       - code: "02.01.04"
-        name: Sandwich & Deli
+        name: Sandwiches & Subs
       - code: "02.01.05"
-        name: Mexican & Tex-Mex
+        name: Mexican
       - code: "02.01.06"
         name: Asian
       - code: "02.01.07"
@@ -24,49 +24,79 @@ children:
       - code: "02.01.08"
         name: Kebab & Doner
       - code: "02.01.09"
-        name: Salad & Health-Forward
+        name: Salads & Bowls
       - code: "02.01.10"
         name: Mediterranean & Middle Eastern
+        status: retired
+        replaced_by: "02.01"
+      - code: "02.01.11"
+        name: Breakfast Menus
   - code: "02.02"
-    name: Casual Dining Restaurants
+    name: Dining
     children:
       - code: "02.02.01"
         name: American Casual Dining
+        status: retired
+        replaced_by: "02.02"
       - code: "02.02.02"
-        name: Steakhouse & Grill Casual Dining
+        name: Steakhouses
       - code: "02.02.03"
-        name: Italian & Pasta Casual Dining
+        name: Italian
       - code: "02.02.04"
-        name: Asian Casual Dining
+        name: Asian
       - code: "02.02.05"
         name: Mexican Casual Dining
+        status: retired
+        replaced_by: "02.02"
       - code: "02.02.06"
-        name: Seafood Casual Dining
+        name: Seafood
       - code: "02.02.07"
-        name: Buffet & All-You-Can-Eat Dining
+        name: Buffets
       - code: "02.02.08"
         name: Pizza Casual Dining
+        status: retired
+        replaced_by: "02.02"
       - code: "02.02.09"
         name: Mediterranean & Middle Eastern Casual Dining
+        status: retired
+        replaced_by: "02.02"
       - code: "02.02.10"
         name: Indian & South Asian Casual Dining
+        status: retired
+        replaced_by: "02.02"
       - code: "02.02.11"
         name: Diners & Family Restaurants
+        status: retired
+        replaced_by: "02.02"
       - code: "02.02.12"
-        name: Breakfast & Brunch Specialists
+        name: Breakfast & Brunch
+      - code: "02.02.13"
+        name: Restaurant Reservations
   - code: "02.03"
     name: Fine Dining & Upscale Restaurants
+    status: retired
+    replaced_by: "02.02"
     children:
       - code: "02.03.01"
         name: Upscale Steakhouses
+        status: retired
+        replaced_by: "02.02.02"
       - code: "02.03.02"
         name: Upscale Seafood Restaurants
+        status: retired
+        replaced_by: "02.02.06"
       - code: "02.03.03"
         name: Upscale Asian Restaurants
+        status: retired
+        replaced_by: "02.02.04"
       - code: "02.03.04"
         name: Upscale European & Contemporary Restaurants
+        status: retired
+        replaced_by: "02.02"
       - code: "02.03.05"
         name: Upscale Indian & South Asian Restaurants
+        status: retired
+        replaced_by: "02.02"
   - code: "02.04"
     name: Cafés & Bakeries
     children:
@@ -74,10 +104,14 @@ children:
         name: Coffee Shops
       - code: "02.04.02"
         name: Donut & Pastry Shops
+        status: retired
+        replaced_by: "02.04.03"
       - code: "02.04.03"
         name: Bakeries & Patisseries
       - code: "02.04.04"
         name: Tea Houses & Bubble Tea
+        status: retired
+        replaced_by: "02.04.01"
       - code: "02.04.05"
         name: Juice & Smoothie Bars
   - code: "02.05"
@@ -87,86 +121,156 @@ children:
         name: Ice Cream & Frozen Dessert Shops
       - code: "02.05.02"
         name: Cookie & Dessert Bakeries
+        status: retired
+        replaced_by: "02.05"
   - code: "02.06"
-    name: Bars & Pubs
+    name: Bars & Nightlife
     children:
       - code: "02.06.01"
         name: Pubs & Taverns
+        status: retired
+        replaced_by: "02.06"
       - code: "02.06.02"
         name: Cocktail & Wine Bars
+        status: retired
+        replaced_by: "02.06"
       - code: "02.06.03"
         name: Breweries & Taprooms
+        status: retired
+        replaced_by: "02.06"
       - code: "02.06.04"
         name: Nightclubs & Late-Night Venues
+        status: retired
+        replaced_by: "02.06"
       - code: "02.06.05"
         name: Sports Bars & Wings Restaurants
+        status: retired
+        replaced_by: "02.06"
   - code: "02.07"
-    name: Food Delivery & Ordering Platforms
+    name: Food Delivery
     children:
       - code: "02.07.01"
         name: Multi-Restaurant Delivery Marketplaces
+        status: retired
+        replaced_by: "02.07"
       - code: "02.07.02"
         name: Rapid Convenience Delivery
+        status: retired
+        replaced_by: "02.07"
   - code: "02.08"
     name: Meal Kits & Prepared Meal Delivery
+    status: retired
+    replaced_by: "01.11"
     children:
       - code: "02.08.01"
         name: Cook-at-Home Meal Kits
+        status: retired
+        replaced_by: "01.11"
       - code: "02.08.02"
         name: Ready-to-Eat Prepared Meal Delivery
+        status: retired
+        replaced_by: "01.11"
   - code: "02.09"
-    name: Catering & Group Dining
+    name: Catering
     children:
       - code: "02.09.01"
         name: Event & Private Catering
+        status: retired
+        replaced_by: "02.09"
       - code: "02.09.02"
         name: Corporate & Office Catering
+        status: retired
+        replaced_by: "02.09"
       - code: "02.09.03"
         name: Mobile Catering & Food Trucks
+        status: retired
+        replaced_by: "02.02"
   - code: "02.10"
     name: Restaurant Discovery & Booking
+    status: retired
+    replaced_by: "02.02.13"
     children:
       - code: "02.10.01"
         name: Reservation & Booking Platforms
+        status: retired
+        replaced_by: "02.02.13"
       - code: "02.10.02"
         name: Restaurant Review & Discovery Platforms
+        status: retired
+        replaced_by: "02.02.13"
       - code: "02.10.03"
         name: Dining Deals & Discount Clubs
+        status: retired
+        replaced_by: "02.02"
   - code: "02.11"
     name: Restaurant Industry Services (B2B)
+    status: retired
+    replaced_by: "02"
     children:
       - code: "02.11.01"
         name: Restaurant Technology & POS Platforms
+        status: retired
+        replaced_by: "02"
       - code: "02.11.02"
         name: Foodservice Supply & Equipment
+        status: retired
+        replaced_by: "02"
       - code: "02.11.03"
         name: Contract & Institutional Foodservice
+        status: retired
+        replaced_by: "02"
       - code: "02.11.04"
         name: Restaurant Marketing & Back-Office Services
+        status: retired
+        replaced_by: "02"
   - code: "02.12"
     name: Eatertainment & Activity Dining
+    status: retired
+    replaced_by: "02"
     children:
       - code: "02.12.01"
         name: Arcade & Games Venues
+        status: retired
+        replaced_by: "02"
       - code: "02.12.02"
         name: Competitive Socialising Venues
+        status: retired
+        replaced_by: "02"
       - code: "02.12.03"
         name: Cinema & Live-Entertainment Dining
+        status: retired
+        replaced_by: "02"
   - code: "02.13"
     name: Food Markets & Events
+    status: retired
+    replaced_by: "02"
     children:
       - code: "02.13.01"
         name: Food Halls & Permanent Food Markets
+        status: retired
+        replaced_by: "02"
       - code: "02.13.02"
         name: Food & Drink Festivals
+        status: retired
+        replaced_by: "02"
       - code: "02.13.03"
         name: Pop-Up & Themed Dining Experiences
+        status: retired
+        replaced_by: "02"
   - code: "02.14"
     name: Convenience & Travel-Centre Foodservice
+    status: retired
+    replaced_by: "02"
     children:
       - code: "02.14.01"
         name: Convenience Store Foodservice
+        status: retired
+        replaced_by: "02"
       - code: "02.14.02"
         name: Fuel Forecourt & Travel-Centre Dining
+        status: retired
+        replaced_by: "02"
   - code: "02.15"
     name: Shipped & Mail-Order Restaurant Food
+    status: retired
+    replaced_by: "02"

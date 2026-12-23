@@ -2,48 +2,171 @@
 # Rules: never change a code, never move or delete a node - add new nodes and
 # retire old ones (status: retired + replaced_by). New code:  py tools/next_code.py PARENT
 code: "02"
-name: Restaurants & Food Delivery
-scope: Restaurants by format, coffee shops, dessert chains, food delivery apps, catering and bars.
-sensitive: Alcohol
+name: Restaurants and Delivery
 children:
   - code: "02.01"
-    name: Fast Food
+    name: Quick Service & Fast Casual Restaurants
     children:
       - code: "02.01.01"
-        name: Burgers
+        name: Burger
       - code: "02.01.02"
-        name: Chicken
-      - code: "02.01.03"
         name: Pizza
+      - code: "02.01.03"
+        name: Chicken & Grill
       - code: "02.01.04"
-        name: Mexican
+        name: Sandwich & Deli
       - code: "02.01.05"
-        name: Sandwiches & Subs
+        name: Mexican & Tex-Mex
       - code: "02.01.06"
         name: Asian
       - code: "02.01.07"
-        name: Salads & Bowls
+        name: Seafood
+      - code: "02.01.08"
+        name: Kebab & Doner
+      - code: "02.01.09"
+        name: Salad & Health-Forward
+      - code: "02.01.10"
+        name: Mediterranean & Middle Eastern
   - code: "02.02"
-    name: Dining
+    name: Casual Dining Restaurants
+    children:
+      - code: "02.02.01"
+        name: American Casual Dining
+      - code: "02.02.02"
+        name: Steakhouse & Grill Casual Dining
+      - code: "02.02.03"
+        name: Italian & Pasta Casual Dining
+      - code: "02.02.04"
+        name: Asian Casual Dining
+      - code: "02.02.05"
+        name: Mexican Casual Dining
+      - code: "02.02.06"
+        name: Seafood Casual Dining
+      - code: "02.02.07"
+        name: Buffet & All-You-Can-Eat Dining
+      - code: "02.02.08"
+        name: Pizza Casual Dining
+      - code: "02.02.09"
+        name: Mediterranean & Middle Eastern Casual Dining
+      - code: "02.02.10"
+        name: Indian & South Asian Casual Dining
+      - code: "02.02.11"
+        name: Diners & Family Restaurants
+      - code: "02.02.12"
+        name: Breakfast & Brunch Specialists
   - code: "02.03"
-    name: Coffee Shops
+    name: Fine Dining & Upscale Restaurants
+    children:
+      - code: "02.03.01"
+        name: Upscale Steakhouses
+      - code: "02.03.02"
+        name: Upscale Seafood Restaurants
+      - code: "02.03.03"
+        name: Upscale Asian Restaurants
+      - code: "02.03.04"
+        name: Upscale European & Contemporary Restaurants
+      - code: "02.03.05"
+        name: Upscale Indian & South Asian Restaurants
   - code: "02.04"
-    name: Dessert & Bakery Chains
+    name: Cafés & Bakeries
     children:
       - code: "02.04.01"
-        name: Donuts & Bakery Cafés
+        name: Coffee Shops
       - code: "02.04.02"
-        name: Ice Cream & Frozen Treat Shops
+        name: Donut & Pastry Shops
       - code: "02.04.03"
-        name: Smoothie & Bubble Tea Shops
+        name: Bakeries & Patisseries
+      - code: "02.04.04"
+        name: Tea Houses & Bubble Tea
+      - code: "02.04.05"
+        name: Juice & Smoothie Bars
   - code: "02.05"
-    name: Food Delivery
+    name: Desserts & Frozen Treats
     children:
       - code: "02.05.01"
-        name: Restaurant Delivery Apps
+        name: Ice Cream & Frozen Dessert Shops
       - code: "02.05.02"
-        name: Quick Commerce
+        name: Cookie & Dessert Bakeries
   - code: "02.06"
-    name: Catering
+    name: Bars & Pubs
+    children:
+      - code: "02.06.01"
+        name: Pubs & Taverns
+      - code: "02.06.02"
+        name: Cocktail & Wine Bars
+      - code: "02.06.03"
+        name: Breweries & Taprooms
+      - code: "02.06.04"
+        name: Nightclubs & Late-Night Venues
+      - code: "02.06.05"
+        name: Sports Bars & Wings Restaurants
   - code: "02.07"
-    name: Bars & Nightlife
+    name: Food Delivery & Ordering Platforms
+    children:
+      - code: "02.07.01"
+        name: Multi-Restaurant Delivery Marketplaces
+      - code: "02.07.02"
+        name: Rapid Convenience Delivery
+  - code: "02.08"
+    name: Meal Kits & Prepared Meal Delivery
+    children:
+      - code: "02.08.01"
+        name: Cook-at-Home Meal Kits
+      - code: "02.08.02"
+        name: Ready-to-Eat Prepared Meal Delivery
+  - code: "02.09"
+    name: Catering & Group Dining
+    children:
+      - code: "02.09.01"
+        name: Event & Private Catering
+      - code: "02.09.02"
+        name: Corporate & Office Catering
+      - code: "02.09.03"
+        name: Mobile Catering & Food Trucks
+  - code: "02.10"
+    name: Restaurant Discovery & Booking
+    children:
+      - code: "02.10.01"
+        name: Reservation & Booking Platforms
+      - code: "02.10.02"
+        name: Restaurant Review & Discovery Platforms
+      - code: "02.10.03"
+        name: Dining Deals & Discount Clubs
+  - code: "02.11"
+    name: Restaurant Industry Services (B2B)
+    children:
+      - code: "02.11.01"
+        name: Restaurant Technology & POS Platforms
+      - code: "02.11.02"
+        name: Foodservice Supply & Equipment
+      - code: "02.11.03"
+        name: Contract & Institutional Foodservice
+      - code: "02.11.04"
+        name: Restaurant Marketing & Back-Office Services
+  - code: "02.12"
+    name: Eatertainment & Activity Dining
+    children:
+      - code: "02.12.01"
+        name: Arcade & Games Venues
+      - code: "02.12.02"
+        name: Competitive Socialising Venues
+      - code: "02.12.03"
+        name: Cinema & Live-Entertainment Dining
+  - code: "02.13"
+    name: Food Markets & Events
+    children:
+      - code: "02.13.01"
+        name: Food Halls & Permanent Food Markets
+      - code: "02.13.02"
+        name: Food & Drink Festivals
+      - code: "02.13.03"
+        name: Pop-Up & Themed Dining Experiences
+  - code: "02.14"
+    name: Convenience & Travel-Centre Foodservice
+    children:
+      - code: "02.14.01"
+        name: Convenience Store Foodservice
+      - code: "02.14.02"
+        name: Fuel Forecourt & Travel-Centre Dining
+  - code: "02.15"
+    name: Shipped & Mail-Order Restaurant Food

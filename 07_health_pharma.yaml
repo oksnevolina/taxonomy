@@ -89,3 +89,14 @@ children:
         name: Sexual Health Treatments
   - code: "07.06"
     name: Pharmacies & Drugstores
+  - code: "07.07"
+    name: Diet & Nutrition
+    children:
+      - code: "07.07.01"
+        name: Protein Powders & Shakes
+      - code: "07.07.02"
+        name: Meal Replacement
+      - code: "07.07.03"
+        name: Weight Management
+      - code: "07.07.04"
+        name: Sports & Workout Supplements

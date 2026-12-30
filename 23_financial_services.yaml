@@ -2,94 +2,340 @@
 # Rules: never change a code, never move or delete a node - add new nodes and
 # retire old ones (status: retired + replaced_by). New code:  py tools/next_code.py PARENT
 code: "23"
-name: Financial Services
-scope: Banking, cards, mortgages, loans, BNPL, investing, wealth, crypto, payments, credit and tax tools.
+name: Finance
 sensitive: Finance
 children:
   - code: "23.01"
-    name: Banking
+    name: Banking & Deposit Accounts
+    children:
+      - code: "23.01.01"
+        name: Personal Checking Accounts
+        children:
+          - code: "23.01.01.01"
+            name: Standard Checking Account
+          - code: "23.01.01.02"
+            name: Premium / Private Banking Account
+          - code: "23.01.01.03"
+            name: Student Checking Account
+          - code: "23.01.01.04"
+            name: Digital-Only / Neobank Account
+      - code: "23.01.02"
+        name: Savings Accounts
+        children:
+          - code: "23.01.02.01"
+            name: Standard Savings Account
+          - code: "23.01.02.02"
+            name: High-Yield Savings Account
+          - code: "23.01.02.03"
+            name: Fixed Deposit / Certificate of Deposit
+          - code: "23.01.02.04"
+            name: Money Market Account
+      - code: "23.01.03"
+        name: Business Banking Accounts
+        children:
+          - code: "23.01.03.01"
+            name: Business Checking Account
+          - code: "23.01.03.02"
+            name: Business Savings Account
+          - code: "23.01.03.03"
+            name: Merchant / POS Banking Services
+      - code: "23.01.04"
+        name: Overdraft & Linked Line of Credit
   - code: "23.02"
-    name: Credit Cards
+    name: Credit & Charge Cards
     children:
       - code: "23.02.01"
-        name: Card Issuers
+        name: Rewards & Points Cards
+        children:
+          - code: "23.02.01.01"
+            name: Flat-Rate Rewards Card
+          - code: "23.02.01.02"
+            name: Bonus-Category Rewards Card
       - code: "23.02.02"
-        name: Card Networks
+        name: Cashback Cards
+        children:
+          - code: "23.02.02.01"
+            name: Flat-Rate Cashback Card
+          - code: "23.02.02.02"
+            name: Category-Based Cashback Card
+      - code: "23.02.03"
+        name: Travel & Co-Branded Airline / Hotel Cards
+        children:
+          - code: "23.02.03.01"
+            name: Airline Co-Branded Card
+          - code: "23.02.03.02"
+            name: Hotel Co-Branded Card
+          - code: "23.02.03.03"
+            name: General Travel Rewards Card
+      - code: "23.02.04"
+        name: Business / Corporate Cards
+        children:
+          - code: "23.02.04.01"
+            name: Small Business Rewards Card
+          - code: "23.02.04.02"
+            name: Corporate / Expense Management Card
+      - code: "23.02.05"
+        name: Secured / Credit-Building Cards
+      - code: "23.02.06"
+        name: Student Cards
+      - code: "23.02.07"
+        name: Balance Transfer Cards
+      - code: "23.02.08"
+        name: Store / Retail Co-Branded Cards
+      - code: "23.02.09"
+        name: Card Networks & Brand Platforms
   - code: "23.03"
-    name: Mortgages
+    name: Lending & Credit Products
     children:
       - code: "23.03.01"
-        name: Home Purchase & Refinance
+        name: Personal Loans (Unsecured)
       - code: "23.03.02"
-        name: Home Equity Loans
+        name: Auto / Vehicle Loans
+        children:
+          - code: "23.03.02.01"
+            name: New / Used Purchase Financing
+          - code: "23.03.02.02"
+            name: Auto Refinance
+          - code: "23.03.02.03"
+            name: Lease Buyout / Lease Financing
       - code: "23.03.03"
-        name: Reverse Mortgages
+        name: Mortgages & Home Loans
+        children:
+          - code: "23.03.03.01"
+            name: Purchase Mortgage
+          - code: "23.03.03.02"
+            name: Refinance Mortgage
+          - code: "23.03.03.03"
+            name: Home Equity Loan / HELOC
+          - code: "23.03.03.04"
+            name: Reverse Mortgage
+      - code: "23.03.04"
+        name: Student / Education Loans
+        children:
+          - code: "23.03.04.01"
+            name: Private Student Loan
+          - code: "23.03.04.02"
+            name: Student Loan Refinance
+      - code: "23.03.05"
+        name: Business Loans
+        children:
+          - code: "23.03.05.01"
+            name: Term Loan
+          - code: "23.03.05.02"
+            name: Government-Backed / SBA-Type Loan
+          - code: "23.03.05.03"
+            name: Business Line of Credit
+          - code: "23.03.05.04"
+            name: Equipment Financing
+          - code: "23.03.05.05"
+            name: Merchant Cash Advance
+          - code: "23.03.05.06"
+            name: Invoice / Receivables Financing
+      - code: "23.03.06"
+        name: Short-Term / Payday Loans
+      - code: "23.03.07"
+        name: Earned Wage Access / Paycheck Advance
+      - code: "23.03.08"
+        name: Auto Title Loan / Pawn / Check Cashing
+      - code: "23.03.09"
+        name: Lease-to-Own / Rent-to-Own Financing
+      - code: "23.03.10"
+        name: Credit Builder Loan / Account
+      - code: "23.03.11"
+        name: Peer-to-Peer Lending
   - code: "23.04"
-    name: Loans
+    name: Investing & Wealth Management
     children:
       - code: "23.04.01"
-        name: Personal Loans
+        name: Brokerage & Trading Platforms
+        children:
+          - code: "23.04.01.01"
+            name: Stock & ETF Trading
+          - code: "23.04.01.02"
+            name: Options & Derivatives Trading
+          - code: "23.04.01.03"
+            name: Forex / CFD Trading
+          - code: "23.04.01.04"
+            name: Futures & Commodities Trading
+          - code: "23.04.01.05"
+            name: Spread Betting
       - code: "23.04.02"
-        name: Auto Loans
+        name: Robo-Advisors
       - code: "23.04.03"
-        name: Student Loans
+        name: Mutual Funds & ETFs
       - code: "23.04.04"
-        name: Business Loans
+        name: Real Estate Investment Platforms
+        children:
+          - code: "23.04.04.01"
+            name: REITs
+          - code: "23.04.04.02"
+            name: Real Estate Crowdfunding
       - code: "23.04.05"
-        name: Payday & Short-Term Loans
+        name: Precious Metals & Alternative Investments
+        children:
+          - code: "23.04.05.01"
+            name: Precious Metals (Gold / Silver)
+          - code: "23.04.05.02"
+            name: Precious Metals IRA
+          - code: "23.04.05.03"
+            name: Art, Collectibles & Fractional Assets
+      - code: "23.04.06"
+        name: Wealth Management & Private Client Advisory
+      - code: "23.04.07"
+        name: Proprietary Trading / Funded Trader Programs
+      - code: "23.04.08"
+        name: Institutional & Alternative Asset Management
+      - code: "23.04.09"
+        name: Advisor Matching & Referral Services
   - code: "23.05"
-    name: Buy Now Pay Later
+    name: Retirement & Pension Products
+    children:
+      - code: "23.05.01"
+        name: Employer-Sponsored Retirement Plans
+      - code: "23.05.02"
+        name: Individual Retirement Accounts
+      - code: "23.05.03"
+        name: Annuities
+      - code: "23.05.04"
+        name: Pension Transfer & Consolidation Services
+      - code: "23.05.05"
+        name: Education Savings Plans (529 / Prepaid Tuition)
   - code: "23.06"
-    name: Investing & Trading
+    name: Cryptocurrency & Digital Assets
     children:
       - code: "23.06.01"
-        name: Online Brokers & Trading Apps
+        name: Crypto Exchanges & Brokerages
       - code: "23.06.02"
-        name: Funds & ETFs
+        name: Crypto Wallets & Custody
       - code: "23.06.03"
-        name: Micro-Investing
+        name: Crypto Yield & Staking Platforms
       - code: "23.06.04"
-        name: CFD & Forex Trading
+        name: NFT & Digital Collectible Marketplaces
       - code: "23.06.05"
-        name: Precious Metals Investing
+        name: Crypto Tax & Portfolio Tracking Tools
+      - code: "23.06.06"
+        name: DeFi Protocols & Web3 Infrastructure
+      - code: "23.06.07"
+        name: Crypto Retirement Accounts
   - code: "23.07"
-    name: Wealth & Retirement
+    name: Payments, Transfers & Digital Wallets
     children:
       - code: "23.07.01"
-        name: Financial Advisors
+        name: P2P Payment Apps
       - code: "23.07.02"
-        name: Retirement Plans & Pensions
+        name: International Money Transfer & Remittance
+      - code: "23.07.03"
+        name: Merchant Payment Processing & POS
+      - code: "23.07.04"
+        name: Buy Now, Pay Later (BNPL)
+      - code: "23.07.05"
+        name: Prepaid & Gift Cards
+      - code: "23.07.06"
+        name: Digital & Mobile Wallets
+      - code: "23.07.07"
+        name: Currency Exchange Services
   - code: "23.08"
-    name: Cryptocurrency
+    name: Tax Preparation & Services
     children:
       - code: "23.08.01"
-        name: Crypto Exchanges
+        name: DIY Tax Filing Software
       - code: "23.08.02"
-        name: Crypto Wallets
+        name: Professional Tax Preparation Services
       - code: "23.08.03"
-        name: Crypto Projects & Tokens
+        name: Tax Relief & Resolution Services
+      - code: "23.08.04"
+        name: Property Tax Assessment & Appeal Services
+      - code: "23.08.05"
+        name: Business & Cross-Border Tax Compliance
   - code: "23.09"
-    name: Payments & Money Transfer
+    name: Credit Health & Identity Protection
     children:
       - code: "23.09.01"
-        name: Digital Wallets & P2P Payments
+        name: Credit Score & Report Access
       - code: "23.09.02"
-        name: International Money Transfer
+        name: Credit Monitoring & Identity Protection
       - code: "23.09.03"
-        name: Merchant Payments & POS
+        name: Credit Repair Services
   - code: "23.10"
-    name: Credit & Debt Services
+    name: Debt Relief & Management Services
     children:
       - code: "23.10.01"
-        name: Credit Scores & Monitoring
+        name: Debt Consolidation Programs
       - code: "23.10.02"
-        name: Debt Relief & Consolidation
+        name: Debt Settlement & Negotiation
       - code: "23.10.03"
-        name: Credit Building & Repair
+        name: Bankruptcy Filing Services
+      - code: "23.10.04"
+        name: Debt Management Counseling
   - code: "23.11"
-    name: Tax & Budgeting Tools
+    name: Warranties & Service Contracts
     children:
       - code: "23.11.01"
-        name: Tax Preparation
+        name: Vehicle Service Contract / Extended Auto Warranty
       - code: "23.11.02"
-        name: Budgeting Apps
+        name: Home Warranty / Home Service Contract
+      - code: "23.11.03"
+        name: Consumer Product Protection Plans
+  - code: "23.12"
+    name: Membership & Assistance Services
+    children:
+      - code: "23.12.01"
+        name: Auto Club / Roadside Assistance Membership
+  - code: "23.13"
+    name: Personal Finance Management Tools
+    children:
+      - code: "23.13.01"
+        name: Budgeting & Expense Tracking Apps
+      - code: "23.13.02"
+        name: Family, Teen & Kids Banking Apps
+      - code: "23.13.03"
+        name: Automated Savings & Round-Up Apps
+  - code: "23.14"
+    name: Business Financial Software & Operations
+    children:
+      - code: "23.14.01"
+        name: Accounting & Bookkeeping Software
+      - code: "23.14.02"
+        name: Payroll Services & Software
+      - code: "23.14.03"
+        name: Invoicing & Expense Management Software
+      - code: "23.14.04"
+        name: Corporate Spend & Expense Management
+      - code: "23.14.05"
+        name: Fleet & Commercial Fuel Payment Solutions
+      - code: "23.14.06"
+        name: Financial Planning & ERP Finance Modules
+  - code: "23.15"
+    name: Financial Market Infrastructure & Data
+    children:
+      - code: "23.15.01"
+        name: Exchanges & Trading Venues
+      - code: "23.15.02"
+        name: Ratings Agencies & Index Providers
+      - code: "23.15.03"
+        name: Market Data & Analytics Platforms
+  - code: "23.16"
+    name: Financial Media, Research & Lead Generation
+    children:
+      - code: "23.16.01"
+        name: Financial News & Media Publishers
+      - code: "23.16.02"
+        name: Investment Research & Stock Newsletters
+      - code: "23.16.03"
+        name: Comparison & Lead-Generation Sites
+  - code: "23.17"
+    name: Professional & Advisory Services (B2B)
+    children:
+      - code: "23.17.01"
+        name: Audit, Assurance & Financial Consulting
+      - code: "23.17.02"
+        name: Financial Certification & Professional Education
+  - code: "23.18"
+    name: Financial Advisory, Planning & Education
+    children:
+      - code: "23.18.01"
+        name: Personal Financial Planning Services
+      - code: "23.18.02"
+        name: Financial Literacy Courses & Content
+      - code: "23.18.03"
+        name: Hybrid Robo + Human Advisory

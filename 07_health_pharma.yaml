@@ -59,6 +59,8 @@ children:
         name: Gut Health & Probiotics
       - code: "07.03.04"
         name: Weight Loss Supplements
+        status: retired
+        replaced_by: "07.07.03"
   - code: "07.04"
     name: Medical Devices
     children:

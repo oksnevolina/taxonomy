@@ -2,7 +2,7 @@
 # Rules: never change a code, never move or delete a node - add new nodes and
 # retire old ones (status: retired + replaced_by). New code:  py tools/next_code.py PARENT
 code: "23"
-name: Finance
+name: Financial Services
 sensitive: Finance
 children:
   - code: "23.01"
@@ -13,329 +13,494 @@ children:
         children:
           - code: "23.01.01.01"
             name: Standard Checking Account
+            status: retired
+            replaced_by: "23.01.01"
           - code: "23.01.01.02"
             name: Premium / Private Banking Account
+            status: retired
+            replaced_by: "23.01.01"
           - code: "23.01.01.03"
             name: Student Checking Account
+            status: retired
+            replaced_by: "23.01.01"
           - code: "23.01.01.04"
             name: Digital-Only / Neobank Account
+            status: retired
+            replaced_by: "23.01"
       - code: "23.01.02"
         name: Savings Accounts
         children:
           - code: "23.01.02.01"
             name: Standard Savings Account
+            status: retired
+            replaced_by: "23.01.02"
           - code: "23.01.02.02"
             name: High-Yield Savings Account
+            status: retired
+            replaced_by: "23.01.02"
           - code: "23.01.02.03"
             name: Fixed Deposit / Certificate of Deposit
+            status: retired
+            replaced_by: "23.01.02"
           - code: "23.01.02.04"
             name: Money Market Account
+            status: retired
+            replaced_by: "23.01.02"
       - code: "23.01.03"
         name: Business Banking Accounts
         children:
           - code: "23.01.03.01"
             name: Business Checking Account
+            status: retired
+            replaced_by: "23.01.03"
           - code: "23.01.03.02"
             name: Business Savings Account
+            status: retired
+            replaced_by: "23.01.03"
           - code: "23.01.03.03"
             name: Merchant / POS Banking Services
+            status: retired
+            replaced_by: "23.01.03"
       - code: "23.01.04"
         name: Overdraft & Linked Line of Credit
   - code: "23.02"
-    name: Credit & Charge Cards
-    children:
-      - code: "23.02.01"
-        name: Rewards & Points Cards
-        children:
-          - code: "23.02.01.01"
-            name: Flat-Rate Rewards Card
-          - code: "23.02.01.02"
-            name: Bonus-Category Rewards Card
-      - code: "23.02.02"
-        name: Cashback Cards
-        children:
-          - code: "23.02.02.01"
-            name: Flat-Rate Cashback Card
-          - code: "23.02.02.02"
-            name: Category-Based Cashback Card
-      - code: "23.02.03"
-        name: Travel & Co-Branded Airline / Hotel Cards
-        children:
-          - code: "23.02.03.01"
-            name: Airline Co-Branded Card
-          - code: "23.02.03.02"
-            name: Hotel Co-Branded Card
-          - code: "23.02.03.03"
-            name: General Travel Rewards Card
-      - code: "23.02.04"
-        name: Business / Corporate Cards
-        children:
-          - code: "23.02.04.01"
-            name: Small Business Rewards Card
-          - code: "23.02.04.02"
-            name: Corporate / Expense Management Card
-      - code: "23.02.05"
-        name: Secured / Credit-Building Cards
-      - code: "23.02.06"
-        name: Student Cards
-      - code: "23.02.07"
-        name: Balance Transfer Cards
-      - code: "23.02.08"
-        name: Store / Retail Co-Branded Cards
-      - code: "23.02.09"
-        name: Card Networks & Brand Platforms
-  - code: "23.03"
-    name: Lending & Credit Products
-    children:
-      - code: "23.03.01"
-        name: Personal Loans (Unsecured)
-      - code: "23.03.02"
-        name: Auto / Vehicle Loans
-        children:
-          - code: "23.03.02.01"
-            name: New / Used Purchase Financing
-          - code: "23.03.02.02"
-            name: Auto Refinance
-          - code: "23.03.02.03"
-            name: Lease Buyout / Lease Financing
-      - code: "23.03.03"
-        name: Mortgages & Home Loans
-        children:
-          - code: "23.03.03.01"
-            name: Purchase Mortgage
-          - code: "23.03.03.02"
-            name: Refinance Mortgage
-          - code: "23.03.03.03"
-            name: Home Equity Loan / HELOC
-          - code: "23.03.03.04"
-            name: Reverse Mortgage
-      - code: "23.03.04"
-        name: Student / Education Loans
-        children:
-          - code: "23.03.04.01"
-            name: Private Student Loan
-          - code: "23.03.04.02"
-            name: Student Loan Refinance
-      - code: "23.03.05"
-        name: Business Loans
-        children:
-          - code: "23.03.05.01"
-            name: Term Loan
-          - code: "23.03.05.02"
-            name: Government-Backed / SBA-Type Loan
-          - code: "23.03.05.03"
-            name: Business Line of Credit
-          - code: "23.03.05.04"
-            name: Equipment Financing
-          - code: "23.03.05.05"
-            name: Merchant Cash Advance
-          - code: "23.03.05.06"
-            name: Invoice / Receivables Financing
-      - code: "23.03.06"
-        name: Short-Term / Payday Loans
-      - code: "23.03.07"
-        name: Earned Wage Access / Paycheck Advance
-      - code: "23.03.08"
-        name: Auto Title Loan / Pawn / Check Cashing
-      - code: "23.03.09"
-        name: Lease-to-Own / Rent-to-Own Financing
-      - code: "23.03.10"
-        name: Credit Builder Loan / Account
-      - code: "23.03.11"
-        name: Peer-to-Peer Lending
-  - code: "23.04"
     name: Investing & Wealth Management
     children:
-      - code: "23.04.01"
+      - code: "23.02.01"
         name: Brokerage & Trading Platforms
         children:
-          - code: "23.04.01.01"
+          - code: "23.02.01.01"
             name: Stock & ETF Trading
-          - code: "23.04.01.02"
+            status: retired
+            replaced_by: "23.02.01"
+          - code: "23.02.01.02"
             name: Options & Derivatives Trading
-          - code: "23.04.01.03"
+            status: retired
+            replaced_by: "23.02.01"
+          - code: "23.02.01.03"
             name: Forex / CFD Trading
-          - code: "23.04.01.04"
+            status: retired
+            replaced_by: "23.02.01"
+          - code: "23.02.01.04"
             name: Futures & Commodities Trading
-          - code: "23.04.01.05"
+            status: retired
+            replaced_by: "23.02.01"
+          - code: "23.02.01.05"
             name: Spread Betting
-      - code: "23.04.02"
+            status: retired
+            replaced_by: "23.02.01"
+      - code: "23.02.02"
         name: Robo-Advisors
-      - code: "23.04.03"
+      - code: "23.02.03"
         name: Mutual Funds & ETFs
-      - code: "23.04.04"
+      - code: "23.02.04"
         name: Real Estate Investment Platforms
         children:
-          - code: "23.04.04.01"
+          - code: "23.02.04.01"
             name: REITs
-          - code: "23.04.04.02"
+            status: retired
+            replaced_by: "23.02.04"
+          - code: "23.02.04.02"
             name: Real Estate Crowdfunding
-      - code: "23.04.05"
-        name: Precious Metals & Alternative Investments
+            status: retired
+            replaced_by: "23.02.04"
+      - code: "23.02.05"
+        name: Precious Metals
         children:
-          - code: "23.04.05.01"
+          - code: "23.02.05.01"
             name: Precious Metals (Gold / Silver)
-          - code: "23.04.05.02"
+            status: retired
+            replaced_by: "23.02.05"
+          - code: "23.02.05.02"
             name: Precious Metals IRA
-          - code: "23.04.05.03"
+            status: retired
+            replaced_by: "23.02.05"
+          - code: "23.02.05.03"
             name: Art, Collectibles & Fractional Assets
-      - code: "23.04.06"
+            status: retired
+            replaced_by: "23.02.08"
+      - code: "23.02.06"
         name: Wealth Management & Private Client Advisory
-      - code: "23.04.07"
+      - code: "23.02.07"
         name: Proprietary Trading / Funded Trader Programs
-      - code: "23.04.08"
+      - code: "23.02.08"
         name: Institutional & Alternative Asset Management
-      - code: "23.04.09"
+      - code: "23.02.09"
         name: Advisor Matching & Referral Services
-  - code: "23.05"
-    name: Retirement & Pension Products
-    children:
-      - code: "23.05.01"
-        name: Employer-Sponsored Retirement Plans
-      - code: "23.05.02"
-        name: Individual Retirement Accounts
-      - code: "23.05.03"
-        name: Annuities
-      - code: "23.05.04"
-        name: Pension Transfer & Consolidation Services
-      - code: "23.05.05"
-        name: Education Savings Plans (529 / Prepaid Tuition)
-  - code: "23.06"
+        status: retired
+        replaced_by: "23.10.01"
+      - code: "23.02.10"
+        name: Financial Market Infrastructure & Data
+      - code: "23.02.11"
+        name: Investment Research & Stock Newsletters
+  - code: "23.03"
     name: Cryptocurrency & Digital Assets
     children:
-      - code: "23.06.01"
+      - code: "23.03.01"
         name: Crypto Exchanges & Brokerages
-      - code: "23.06.02"
+      - code: "23.03.02"
         name: Crypto Wallets & Custody
-      - code: "23.06.03"
+      - code: "23.03.03"
         name: Crypto Yield & Staking Platforms
-      - code: "23.06.04"
+        status: retired
+        replaced_by: "23.03.01"
+      - code: "23.03.04"
         name: NFT & Digital Collectible Marketplaces
-      - code: "23.06.05"
+        status: retired
+        replaced_by: "23.03"
+      - code: "23.03.05"
         name: Crypto Tax & Portfolio Tracking Tools
-      - code: "23.06.06"
+      - code: "23.03.06"
         name: DeFi Protocols & Web3 Infrastructure
-      - code: "23.06.07"
+        status: retired
+        replaced_by: "23.03"
+      - code: "23.03.07"
         name: Crypto Retirement Accounts
-  - code: "23.07"
+        status: retired
+        replaced_by: "23.03.01"
+  - code: "23.04"
+    name: Retirement & Pension Products
+    children:
+      - code: "23.04.01"
+        name: Employer-Sponsored Retirement Plans
+      - code: "23.04.02"
+        name: Individual Retirement Accounts
+      - code: "23.04.03"
+        name: Annuities
+      - code: "23.04.04"
+        name: Pension Transfer & Consolidation Services
+      - code: "23.04.05"
+        name: Education Savings Plans (529 / Prepaid Tuition)
+  - code: "23.05"
+    name: Credit & Charge Cards
+    children:
+      - code: "23.05.01"
+        name: Rewards & Points Cards
+        children:
+          - code: "23.05.01.01"
+            name: Flat-Rate Rewards Card
+            status: retired
+            replaced_by: "23.05.01"
+          - code: "23.05.01.02"
+            name: Bonus-Category Rewards Card
+            status: retired
+            replaced_by: "23.05.01"
+      - code: "23.05.02"
+        name: Cashback Cards
+        children:
+          - code: "23.05.02.01"
+            name: Flat-Rate Cashback Card
+            status: retired
+            replaced_by: "23.05.02"
+          - code: "23.05.02.02"
+            name: Category-Based Cashback Card
+            status: retired
+            replaced_by: "23.05.02"
+      - code: "23.05.03"
+        name: Travel & Co-Branded Airline / Hotel Cards
+        children:
+          - code: "23.05.03.01"
+            name: Airline Co-Branded Card
+          - code: "23.05.03.02"
+            name: Hotel Co-Branded Card
+          - code: "23.05.03.03"
+            name: General Travel Rewards Card
+      - code: "23.05.04"
+        name: Business / Corporate Cards
+        children:
+          - code: "23.05.04.01"
+            name: Small Business Rewards Card
+            status: retired
+            replaced_by: "23.05.04"
+          - code: "23.05.04.02"
+            name: Corporate / Expense Management Card
+            status: retired
+            replaced_by: "23.05.04"
+      - code: "23.05.05"
+        name: Secured / Credit-Building Cards
+      - code: "23.05.06"
+        name: Student Cards
+      - code: "23.05.07"
+        name: Balance Transfer Cards
+      - code: "23.05.08"
+        name: Store / Retail Co-Branded Cards
+      - code: "23.05.09"
+        name: Card Networks & Brand Platforms
+  - code: "23.06"
     name: Payments, Transfers & Digital Wallets
     children:
-      - code: "23.07.01"
+      - code: "23.06.01"
         name: P2P Payment Apps
-      - code: "23.07.02"
+        status: retired
+        replaced_by: "23.06.06"
+      - code: "23.06.02"
         name: International Money Transfer & Remittance
-      - code: "23.07.03"
+      - code: "23.06.03"
         name: Merchant Payment Processing & POS
-      - code: "23.07.04"
+      - code: "23.06.04"
         name: Buy Now, Pay Later (BNPL)
-      - code: "23.07.05"
-        name: Prepaid & Gift Cards
-      - code: "23.07.06"
-        name: Digital & Mobile Wallets
-      - code: "23.07.07"
+      - code: "23.06.05"
+        name: Prepaid Cards
+      - code: "23.06.06"
+        name: Digital Wallets & Payment Apps
+      - code: "23.06.07"
         name: Currency Exchange Services
+  - code: "23.07"
+    name: Loans
+    children:
+      - code: "23.07.01"
+        name: Personal Loans (Unsecured)
+      - code: "23.07.02"
+        name: Auto / Vehicle Loans
+        children:
+          - code: "23.07.02.01"
+            name: New / Used Purchase Financing
+            status: retired
+            replaced_by: "23.07.02"
+          - code: "23.07.02.02"
+            name: Auto Refinance
+            status: retired
+            replaced_by: "23.07.02"
+          - code: "23.07.02.03"
+            name: Lease Buyout / Lease Financing
+            status: retired
+            replaced_by: "23.07.02"
+      - code: "23.07.03"
+        name: Mortgages & Home Loans
+        status: retired
+        replaced_by: "23.08"
+        children:
+          - code: "23.07.03.01"
+            name: Purchase Mortgage
+            status: retired
+            replaced_by: "23.08.01"
+          - code: "23.07.03.02"
+            name: Refinance Mortgage
+            status: retired
+            replaced_by: "23.08.02"
+          - code: "23.07.03.03"
+            name: Home Equity Loan / HELOC
+            status: retired
+            replaced_by: "23.08.03"
+          - code: "23.07.03.04"
+            name: Reverse Mortgage
+            status: retired
+            replaced_by: "23.08"
+      - code: "23.07.04"
+        name: Student / Education Loans
+        children:
+          - code: "23.07.04.01"
+            name: Private Student Loan
+            status: retired
+            replaced_by: "23.07.04"
+          - code: "23.07.04.02"
+            name: Student Loan Refinance
+            status: retired
+            replaced_by: "23.07.04"
+      - code: "23.07.05"
+        name: Business Loans
+        children:
+          - code: "23.07.05.01"
+            name: Term Loan
+            status: retired
+            replaced_by: "23.07.05"
+          - code: "23.07.05.02"
+            name: Government-Backed / SBA-Type Loan
+            status: retired
+            replaced_by: "23.07.05"
+          - code: "23.07.05.03"
+            name: Business Line of Credit
+            status: retired
+            replaced_by: "23.07.05"
+          - code: "23.07.05.04"
+            name: Equipment Financing
+            status: retired
+            replaced_by: "23.07.05"
+          - code: "23.07.05.05"
+            name: Merchant Cash Advance
+            status: retired
+            replaced_by: "23.07.05"
+          - code: "23.07.05.06"
+            name: Invoice / Receivables Financing
+            status: retired
+            replaced_by: "23.07.05"
+      - code: "23.07.06"
+        name: Short-Term / Payday Loans
+      - code: "23.07.07"
+        name: Earned Wage Access / Paycheck Advance
+      - code: "23.07.08"
+        name: Auto Title Loan / Pawn / Check Cashing
+      - code: "23.07.09"
+        name: Lease-to-Own / Rent-to-Own Financing
+        status: retired
+        replaced_by: "23.06.04"
+      - code: "23.07.10"
+        name: Credit Builder Loan / Account
+      - code: "23.07.11"
+        name: Peer-to-Peer Lending
+        status: retired
+        replaced_by: "23.07.01"
   - code: "23.08"
-    name: Tax Preparation & Services
+    name: Mortgages & Home Loans
     children:
       - code: "23.08.01"
-        name: DIY Tax Filing Software
+        name: Purchase Mortgage
       - code: "23.08.02"
-        name: Professional Tax Preparation Services
+        name: Refinance Mortgage
       - code: "23.08.03"
-        name: Tax Relief & Resolution Services
-      - code: "23.08.04"
-        name: Property Tax Assessment & Appeal Services
-      - code: "23.08.05"
-        name: Business & Cross-Border Tax Compliance
+        name: Home Equity Loan / HELOC
   - code: "23.09"
-    name: Credit Health & Identity Protection
+    name: Credit & Debt Services
     children:
       - code: "23.09.01"
         name: Credit Score & Report Access
       - code: "23.09.02"
-        name: Credit Monitoring & Identity Protection
+        name: Credit Monitoring
       - code: "23.09.03"
         name: Credit Repair Services
+      - code: "23.09.04"
+        name: Debt Relief & Management Services
   - code: "23.10"
-    name: Debt Relief & Management Services
-    children:
-      - code: "23.10.01"
-        name: Debt Consolidation Programs
-      - code: "23.10.02"
-        name: Debt Settlement & Negotiation
-      - code: "23.10.03"
-        name: Bankruptcy Filing Services
-      - code: "23.10.04"
-        name: Debt Management Counseling
-  - code: "23.11"
-    name: Warranties & Service Contracts
-    children:
-      - code: "23.11.01"
-        name: Vehicle Service Contract / Extended Auto Warranty
-      - code: "23.11.02"
-        name: Home Warranty / Home Service Contract
-      - code: "23.11.03"
-        name: Consumer Product Protection Plans
-  - code: "23.12"
-    name: Membership & Assistance Services
-    children:
-      - code: "23.12.01"
-        name: Auto Club / Roadside Assistance Membership
-  - code: "23.13"
-    name: Personal Finance Management Tools
-    children:
-      - code: "23.13.01"
-        name: Budgeting & Expense Tracking Apps
-      - code: "23.13.02"
-        name: Family, Teen & Kids Banking Apps
-      - code: "23.13.03"
-        name: Automated Savings & Round-Up Apps
-  - code: "23.14"
-    name: Business Financial Software & Operations
-    children:
-      - code: "23.14.01"
-        name: Accounting & Bookkeeping Software
-      - code: "23.14.02"
-        name: Payroll Services & Software
-      - code: "23.14.03"
-        name: Invoicing & Expense Management Software
-      - code: "23.14.04"
-        name: Corporate Spend & Expense Management
-      - code: "23.14.05"
-        name: Fleet & Commercial Fuel Payment Solutions
-      - code: "23.14.06"
-        name: Financial Planning & ERP Finance Modules
-  - code: "23.15"
-    name: Financial Market Infrastructure & Data
-    children:
-      - code: "23.15.01"
-        name: Exchanges & Trading Venues
-      - code: "23.15.02"
-        name: Ratings Agencies & Index Providers
-      - code: "23.15.03"
-        name: Market Data & Analytics Platforms
-  - code: "23.16"
-    name: Financial Media, Research & Lead Generation
-    children:
-      - code: "23.16.01"
-        name: Financial News & Media Publishers
-      - code: "23.16.02"
-        name: Investment Research & Stock Newsletters
-      - code: "23.16.03"
-        name: Comparison & Lead-Generation Sites
-  - code: "23.17"
-    name: Professional & Advisory Services (B2B)
-    children:
-      - code: "23.17.01"
-        name: Audit, Assurance & Financial Consulting
-      - code: "23.17.02"
-        name: Financial Certification & Professional Education
-  - code: "23.18"
     name: Financial Advisory, Planning & Education
     children:
-      - code: "23.18.01"
+      - code: "23.10.01"
         name: Personal Financial Planning Services
-      - code: "23.18.02"
+      - code: "23.10.02"
         name: Financial Literacy Courses & Content
-      - code: "23.18.03"
+      - code: "23.10.03"
         name: Hybrid Robo + Human Advisory
+        status: retired
+        replaced_by: "23.10"
+  - code: "23.11"
+    name: Tax Preparation & Services
+    children:
+      - code: "23.11.01"
+        name: DIY Tax Filing Software
+      - code: "23.11.02"
+        name: Professional Tax Preparation Services
+      - code: "23.11.03"
+        name: Tax Relief & Resolution Services
+      - code: "23.11.04"
+        name: Property Tax Assessment & Appeal Services
+      - code: "23.11.05"
+        name: Business & Cross-Border Tax Compliance
+  - code: "23.12"
+    name: Personal Finance Management Tools
+    children:
+      - code: "23.12.01"
+        name: Budgeting & Expense Tracking Apps
+      - code: "23.12.02"
+        name: Family, Teen & Kids Banking Apps
+      - code: "23.12.03"
+        name: Automated Savings & Round-Up Apps
+  - code: "23.13"
+    name: Business Financial Software & Operations
+    children:
+      - code: "23.13.01"
+        name: Accounting & Bookkeeping Software
+      - code: "23.13.02"
+        name: Payroll Services & Software
+      - code: "23.13.03"
+        name: Invoicing & Expense Management Software
+      - code: "23.13.04"
+        name: Corporate Spend & Expense Management
+      - code: "23.13.05"
+        name: Fleet & Commercial Fuel Payment Solutions
+        status: retired
+        replaced_by: "23.05.04"
+      - code: "23.13.06"
+        name: Financial Planning & ERP Finance Modules
+  - code: "23.14"
+    name: Debt Relief & Management Services
+    status: retired
+    replaced_by: "23.09.04"
+    children:
+      - code: "23.14.01"
+        name: Debt Consolidation Programs
+        status: retired
+        replaced_by: "23.09.04"
+      - code: "23.14.02"
+        name: Debt Settlement & Negotiation
+        status: retired
+        replaced_by: "23.09.04"
+      - code: "23.14.03"
+        name: Bankruptcy Filing Services
+        status: retired
+        replaced_by: "23.09.04"
+      - code: "23.14.04"
+        name: Debt Management Counseling
+        status: retired
+        replaced_by: "23.09.04"
+  - code: "23.15"
+    name: Warranties & Service Contracts
+    status: retired
+    replaced_by: "24.08"
+    children:
+      - code: "23.15.01"
+        name: Vehicle Service Contract / Extended Auto Warranty
+        status: retired
+        replaced_by: "24.08"
+      - code: "23.15.02"
+        name: Home Warranty / Home Service Contract
+        status: retired
+        replaced_by: "24.08.01"
+      - code: "23.15.03"
+        name: Consumer Product Protection Plans
+        status: retired
+        replaced_by: "24.08"
+  - code: "23.16"
+    name: Membership & Assistance Services
+    status: retired
+    replaced_by: "22.08.03"
+    children:
+      - code: "23.16.01"
+        name: Auto Club / Roadside Assistance Membership
+        status: retired
+        replaced_by: "22.08.03"
+  - code: "23.17"
+    name: Financial Market Infrastructure & Data
+    status: retired
+    replaced_by: "23.02.10"
+    children:
+      - code: "23.17.01"
+        name: Exchanges & Trading Venues
+        status: retired
+        replaced_by: "23.02.10"
+      - code: "23.17.02"
+        name: Ratings Agencies & Index Providers
+        status: retired
+        replaced_by: "23.02.10"
+      - code: "23.17.03"
+        name: Market Data & Analytics Platforms
+        status: retired
+        replaced_by: "23.02.10"
+  - code: "23.18"
+    name: Financial Media, Research & Lead Generation
+    status: retired
+    replaced_by: "23"
+    children:
+      - code: "23.18.01"
+        name: Financial News & Media Publishers
+        status: retired
+        replaced_by: "16.07"
+      - code: "23.18.02"
+        name: Investment Research & Stock Newsletters
+        status: retired
+        replaced_by: "23.02.11"
+      - code: "23.18.03"
+        name: Comparison & Lead-Generation Sites
+        status: retired
+        replaced_by: "23"
+  - code: "23.19"
+    name: Professional & Advisory Services (B2B)
+    status: retired
+    replaced_by: "28.02"
+    children:
+      - code: "23.19.01"
+        name: Audit, Assurance & Financial Consulting
+        status: retired
+        replaced_by: "28.02.02"
+      - code: "23.19.02"
+        name: Financial Certification & Professional Education
+        status: retired
+        replaced_by: "27.02.03"

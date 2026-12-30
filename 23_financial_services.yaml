@@ -401,7 +401,7 @@ children:
       - code: "23.13.02"
         name: Payroll Services & Software
       - code: "23.13.03"
-        name: Invoicing & Expense Management Software
+        name: Invoicing Software
       - code: "23.13.04"
         name: Corporate Spend & Expense Management
       - code: "23.13.05"
@@ -409,7 +409,7 @@ children:
         status: retired
         replaced_by: "23.05.04"
       - code: "23.13.06"
-        name: Financial Planning & ERP Finance Modules
+        name: Corporate Finance & Planning Software
   - code: "23.14"
     name: Debt Relief & Management Services
     status: retired

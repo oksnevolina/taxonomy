@@ -78,9 +78,9 @@ children:
       - code: "14.05.03"
         name: Collaboration & Project Management
       - code: "14.05.04"
-        name: Accounting & ERP Software
+        name: ERP Software
       - code: "14.05.05"
-        name: HR & Payroll Software
+        name: HR Software
       - code: "14.05.06"
         name: Customer Service & Communications Software
       - code: "14.05.07"
